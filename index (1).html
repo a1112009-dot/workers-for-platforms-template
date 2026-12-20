@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- وسوم حقوق الملكية الفكرية للمالك -->
+    <meta name="author" content="أ. عذاء الحارثي - معلمة برنامج الدعم والمساندة">
+    <meta name="copyright" content="جميع الحقوق محفوظة © أ. عذاء الحارثي — متوسطة فاطمة بنت الخطاب">
+    <meta name="description" content="دليل برنامج يسير التعليمي وتوثيق جلسات النمو المهني وشهادات الحضور - متوسطة فاطمة بنت الخطاب">
+    <title>دليل برنامج يسير التعليمي | متوسطة فاطمة بنت الخطاب</title>
+
+    <!-- خطوط عربية واضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* إصلاح شامل للعرض والتخطيط ومنع القصّ أو التمرير الأفقي */
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+            direction: rtl;
+            background: linear-gradient(135deg, #f4f7f5 0%, #eef5f9 100%);
+            color: #1f333d;
+            scroll-behavior: smooth;
+        }
+
+        /* الشريط العلوي المتجاوب والمحصّن ضد القصّ */
+        header.site-header {
+            width: 100%;
+            max-width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 8px;
+            padding: 10px 14px;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid #d9e6ea;
+            overflow: visible;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .header-menu-wrapper {
+            position: relative;
+            flex-shrink: 0;
+            left: auto;
+            right: auto;
+            margin: 0;
+            z-index: 10000;
+            overflow: visible;
+        }
+
+        .header-dropdown {
+            position: absolute;
+            right: auto;
+            left: 0;
+            top: calc(100% + 8px);
+            z-index: 10000;
+            width: 260px;
+            max-width: calc(100vw - 24px);
+        }
+
+        /* تنسيق القوائم القياسية details/summary */
+        details > summary {
+            list-style: none;
+            cursor: pointer;
+            user-select: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] > summary .chevron-icon {
+            transform: rotate(180deg);
+        }
+        .chevron-icon {
+            transition: transform 0.25s ease;
+            display: inline-block;
+        }
+        details[open] > .details-content {
+            animation: fadeInSoft 0.22s ease;
+        }
+        @keyframes fadeInSoft {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* حماية حقوق الملكية */
+        .protected-ip {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* ورقة التقرير A4 Portrait */
+        .a4-sheet {
+            background: #ffffff;
+            width: 100%;
+            max-width: 210mm;
+            margin: 0 auto;
+            border: 1.5px solid #cbd5e1;
+            box-shadow: 0 12px 32px rgba(15, 76, 92, 0.08);
+        }
+
+        /* ورقة الشهادة A4 Landscape */
+        .cert-sheet {
+            background: linear-gradient(135deg, #fdfbf7 0%, #f0f7fa 45%, #eaf5f1 80%, #fcf1f5 100%);
+            width: 100%;
+            max-width: 277mm;
+            margin: 0 auto;
+            border: 3px solid #0e4a7b;
+            outline: 2px solid #b88a44;
+            outline-offset: -8px;
+            box-shadow: 0 14px 36px rgba(14, 74, 123, 0.1);
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 8mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            body.print-cert-only #plc-report-section {
+                display: none !important;
+            }
+            body.print-report-only #certificate-section {
+                display: none !important;
+            }
+            #plc-report-section, #certificate-section {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            .a4-sheet, .cert-sheet {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            input, textarea, select {
+                border: none !important;
+                background: transparent !important;
+                resize: none !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.bottom-14{bottom:3.5rem}.left-0{left:0px}.left-1\/2{left:50%}.top-20{top:5rem}.z-\[10001\]{z-index:10001}.mx-1\.5{margin-left:0.375rem;margin-right:0.375rem}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mr-2{margin-right:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2\.5{height:0.625rem}.h-8{height:2rem}.h-full{height:100%}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2\.5{width:0.625rem}.w-28{width:7rem}.w-36{width:9rem}.w-8{width:2rem}.w-\[18\%\]{width:18%}.w-\[20\%\]{width:20%}.w-\[34\%\]{width:34%}.w-\[90vw\]{width:90vw}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-\[90vw\]{max-width:90vw}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-7 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#0e4a7b\]{--tw-border-opacity:1;border-color:rgb(14 74 123 / var(--tw-border-opacity, 1))}.border-\[\#0e4a7b\]\/25{border-color:rgb(14 74 123 / 0.25)}.border-\[\#0f4c5c\]\/15{border-color:rgb(15 76 92 / 0.15)}.border-\[\#0f4c5c\]\/20{border-color:rgb(15 76 92 / 0.2)}.border-\[\#0f4c5c\]\/25{border-color:rgb(15 76 92 / 0.25)}.border-\[\#0f4c5c\]\/30{border-color:rgb(15 76 92 / 0.3)}.border-\[\#8cc63f\]\/45{border-color:rgb(140 198 63 / 0.45)}.border-\[\#8cc63f\]\/60{border-color:rgb(140 198 63 / 0.6)}.border-\[\#b88a44\]\/35{border-color:rgb(184 138 68 / 0.35)}.border-\[\#b88a44\]\/40{border-color:rgb(184 138 68 / 0.4)}.border-\[\#b88a44\]\/70{border-color:rgb(184 138 68 / 0.7)}.border-\[\#e5b8c9\]{--tw-border-opacity:1;border-color:rgb(229 184 201 / var(--tw-border-opacity, 1))}.border-\[\#f7f3eb\]{--tw-border-opacity:1;border-color:rgb(247 243 235 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.bg-\[\#0e4a7b\]{--tw-bg-opacity:1;background-color:rgb(14 74 123 / var(--tw-bg-opacity, 1))}.bg-\[\#0f4c5c\]{--tw-bg-opacity:1;background-color:rgb(15 76 92 / var(--tw-bg-opacity, 1))}.bg-\[\#0f4c5c\]\/10{background-color:rgb(15 76 92 / 0.1)}.bg-\[\#8cc63f\]{--tw-bg-opacity:1;background-color:rgb(140 198 63 / var(--tw-bg-opacity, 1))}.bg-\[\#b88a44\]{--tw-bg-opacity:1;background-color:rgb(184 138 68 / var(--tw-bg-opacity, 1))}.bg-\[\#b88a44\]\/15{background-color:rgb(184 138 68 / 0.15)}.bg-\[\#e4f0ec\]{--tw-bg-opacity:1;background-color:rgb(228 240 236 / var(--tw-bg-opacity, 1))}.bg-\[\#e4f0ec\]\/50{background-color:rgb(228 240 236 / 0.5)}.bg-\[\#e4f0ec\]\/60{background-color:rgb(228 240 236 / 0.6)}.bg-\[\#e8f2f9\]{--tw-bg-opacity:1;background-color:rgb(232 242 249 / var(--tw-bg-opacity, 1))}.bg-\[\#e8f2f9\]\/60{background-color:rgb(232 242 249 / 0.6)}.bg-\[\#f7f3eb\]{--tw-bg-opacity:1;background-color:rgb(247 243 235 / var(--tw-bg-opacity, 1))}.bg-\[\#f7f3eb\]\/70{background-color:rgb(247 243 235 / 0.7)}.bg-\[\#f8fbfa\]{--tw-bg-opacity:1;background-color:rgb(248 251 250 / var(--tw-bg-opacity, 1))}.bg-\[\#faedf2\]{--tw-bg-opacity:1;background-color:rgb(250 237 242 / var(--tw-bg-opacity, 1))}.bg-\[\#faedf2\]\/60{background-color:rgb(250 237 242 / 0.6)}.bg-\[\#faedf2\]\/85{background-color:rgb(250 237 242 / 0.85)}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-emerald-300{--tw-bg-opacity:1;background-color:rgb(110 231 183 / var(--tw-bg-opacity, 1))}.bg-rose-300{--tw-bg-opacity:1;background-color:rgb(253 164 175 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-\[\#e8f2f9\]{--tw-gradient-from:#e8f2f9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(232 242 249 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#f2f9e8\]{--tw-gradient-from:#f2f9e8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(242 249 232 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#f7f3eb\]{--tw-gradient-from:#f7f3eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(247 243 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#e4f0ec\]{--tw-gradient-to:#e4f0ec var(--tw-gradient-to-position)}.to-\[\#e8f2f9\]{--tw-gradient-to:#e8f2f9 var(--tw-gradient-to-position)}.to-\[\#f7f3eb\]{--tw-gradient-to:#f7f3eb var(--tw-gradient-to-position)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-1{padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pb-2\.5{padding-bottom:0.625rem}.pb-24{padding-bottom:6rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pt-1{padding-top:0.25rem}.pt-1\.5{padding-top:0.375rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-loose{line-height:2}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-\[\#0e4a7b\]{--tw-text-opacity:1;color:rgb(14 74 123 / var(--tw-text-opacity, 1))}.text-\[\#0f4c5c\]{--tw-text-opacity:1;color:rgb(15 76 92 / var(--tw-text-opacity, 1))}.text-\[\#5e9621\]{--tw-text-opacity:1;color:rgb(94 150 33 / var(--tw-text-opacity, 1))}.text-\[\#6d3249\]{--tw-text-opacity:1;color:rgb(109 50 73 / var(--tw-text-opacity, 1))}.text-\[\#8a6830\]{--tw-text-opacity:1;color:rgb(138 104 48 / var(--tw-text-opacity, 1))}.text-\[\#9d4466\]{--tw-text-opacity:1;color:rgb(157 68 102 / var(--tw-text-opacity, 1))}.text-\[\#b88a44\]{--tw-text-opacity:1;color:rgb(184 138 68 / var(--tw-text-opacity, 1))}.text-\[\#e4f0ec\]{--tw-text-opacity:1;color:rgb(228 240 236 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-white\/85{color:rgb(255 255 255 / 0.85)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-\[\#0b3a46\]:hover{--tw-bg-opacity:1;background-color:rgb(11 58 70 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#0b3a63\]:hover{--tw-bg-opacity:1;background-color:rgb(11 58 99 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#0f4c5c\]\/20:hover{background-color:rgb(15 76 92 / 0.2)}.hover\:bg-\[\#9c7335\]:hover{--tw-bg-opacity:1;background-color:rgb(156 115 53 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#b88a44\]\/25:hover{background-color:rgb(184 138 68 / 0.25)}.hover\:bg-\[\#d2e6df\]:hover{--tw-bg-opacity:1;background-color:rgb(210 230 223 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#d3e6f4\]:hover{--tw-bg-opacity:1;background-color:rgb(211 230 244 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#e4f0ec\]:hover{--tw-bg-opacity:1;background-color:rgb(228 240 236 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#e4f0ec\]\/50:hover{background-color:rgb(228 240 236 / 0.5)}.hover\:bg-\[\#e8f2f9\]:hover{--tw-bg-opacity:1;background-color:rgb(232 242 249 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#ebe1cf\]:hover{--tw-bg-opacity:1;background-color:rgb(235 225 207 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#f2dce5\]:hover{--tw-bg-opacity:1;background-color:rgb(242 220 229 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#f7f3eb\]:hover{--tw-bg-opacity:1;background-color:rgb(247 243 235 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#faedf2\]:hover{--tw-bg-opacity:1;background-color:rgb(250 237 242 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-\[\#0f4c5c\]:focus{--tw-border-opacity:1;border-color:rgb(15 76 92 / var(--tw-border-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-\[\#0f4c5c\]\/20:focus{--tw-ring-color:rgb(15 76 92 / 0.2)}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:h-11{height:2.75rem}.sm\:h-16{height:4rem}.sm\:h-20{height:5rem}.sm\:w-11{width:2.75rem}.sm\:w-16{width:4rem}.sm\:w-20{width:5rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:gap-2{gap:0.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.bottom-14{bottom:3.5rem}.left-0{left:0px}.left-1\/2{left:50%}.top-20{top:5rem}.z-\[10001\]{z-index:10001}.mx-1\.5{margin-left:0.375rem;margin-right:0.375rem}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mr-2{margin-right:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2\.5{height:0.625rem}.h-8{height:2rem}.h-full{height:100%}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2\.5{width:0.625rem}.w-28{width:7rem}.w-36{width:9rem}.w-8{width:2rem}.w-\[18\%\]{width:18%}.w-\[20\%\]{width:20%}.w-\[34\%\]{width:34%}.w-\[90vw\]{width:90vw}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-\[90vw\]{max-width:90vw}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-7 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#0e4a7b\]{--tw-border-opacity:1;border-color:rgb(14 74 123 / var(--tw-border-opacity, 1))}.border-\[\#0e4a7b\]\/25{border-color:rgb(14 74 123 / 0.25)}.border-\[\#0f4c5c\]\/15{border-color:rgb(15 76 92 / 0.15)}.border-\[\#0f4c5c\]\/20{border-color:rgb(15 76 92 / 0.2)}.border-\[\#0f4c5c\]\/25{border-color:rgb(15 76 92 / 0.25)}.border-\[\#0f4c5c\]\/30{border-color:rgb(15 76 92 / 0.3)}.border-\[\#8cc63f\]\/45{border-color:rgb(140 198 63 / 0.45)}.border-\[\#8cc63f\]\/60{border-color:rgb(140 198 63 / 0.6)}.border-\[\#b88a44\]\/35{border-color:rgb(184 138 68 / 0.35)}.border-\[\#b88a44\]\/40{border-color:rgb(184 138 68 / 0.4)}.border-\[\#b88a44\]\/70{border-color:rgb(184 138 68 / 0.7)}.border-\[\#e5b8c9\]{--tw-border-opacity:1;border-color:rgb(229 184 201 / var(--tw-border-opacity, 1))}.border-\[\#f7f3eb\]{--tw-border-opacity:1;border-color:rgb(247 243 235 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.bg-\[\#0e4a7b\]{--tw-bg-opacity:1;background-color:rgb(14 74 123 / var(--tw-bg-opacity, 1))}.bg-\[\#0f4c5c\]{--tw-bg-opacity:1;background-color:rgb(15 76 92 / var(--tw-bg-opacity, 1))}.bg-\[\#0f4c5c\]\/10{background-color:rgb(15 76 92 / 0.1)}.bg-\[\#8cc63f\]{--tw-bg-opacity:1;background-color:rgb(140 198 63 / var(--tw-bg-opacity, 1))}.bg-\[\#b88a44\]{--tw-bg-opacity:1;background-color:rgb(184 138 68 / var(--tw-bg-opacity, 1))}.bg-\[\#b88a44\]\/15{background-color:rgb(184 138 68 / 0.15)}.bg-\[\#e4f0ec\]{--tw-bg-opacity:1;background-color:rgb(228 240 236 / var(--tw-bg-opacity, 1))}.bg-\[\#e4f0ec\]\/50{background-color:rgb(228 240 236 / 0.5)}.bg-\[\#e4f0ec\]\/60{background-color:rgb(228 240 236 / 0.6)}.bg-\[\#e8f2f9\]{--tw-bg-opacity:1;background-color:rgb(232 242 249 / var(--tw-bg-opacity, 1))}.bg-\[\#e8f2f9\]\/60{background-color:rgb(232 242 249 / 0.6)}.bg-\[\#f7f3eb\]{--tw-bg-opacity:1;background-color:rgb(247 243 235 / var(--tw-bg-opacity, 1))}.bg-\[\#f7f3eb\]\/70{background-color:rgb(247 243 235 / 0.7)}.bg-\[\#f8fbfa\]{--tw-bg-opacity:1;background-color:rgb(248 251 250 / var(--tw-bg-opacity, 1))}.bg-\[\#faedf2\]{--tw-bg-opacity:1;background-color:rgb(250 237 242 / var(--tw-bg-opacity, 1))}.bg-\[\#faedf2\]\/60{background-color:rgb(250 237 242 / 0.6)}.bg-\[\#faedf2\]\/85{background-color:rgb(250 237 242 / 0.85)}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-emerald-300{--tw-bg-opacity:1;background-color:rgb(110 231 183 / var(--tw-bg-opacity, 1))}.bg-rose-300{--tw-bg-opacity:1;background-color:rgb(253 164 175 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-\[\#e8f2f9\]{--tw-gradient-from:#e8f2f9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(232 242 249 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#f2f9e8\]{--tw-gradient-from:#f2f9e8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(242 249 232 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#f7f3eb\]{--tw-gradient-from:#f7f3eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(247 243 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#e4f0ec\]{--tw-gradient-to:#e4f0ec var(--tw-gradient-to-position)}.to-\[\#e8f2f9\]{--tw-gradient-to:#e8f2f9 var(--tw-gradient-to-position)}.to-\[\#f7f3eb\]{--tw-gradient-to:#f7f3eb var(--tw-gradient-to-position)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-1{padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pb-2\.5{padding-bottom:0.625rem}.pb-24{padding-bottom:6rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pt-1{padding-top:0.25rem}.pt-1\.5{padding-top:0.375rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-loose{line-height:2}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-\[\#0e4a7b\]{--tw-text-opacity:1;color:rgb(14 74 123 / var(--tw-text-opacity, 1))}.text-\[\#0f4c5c\]{--tw-text-opacity:1;color:rgb(15 76 92 / var(--tw-text-opacity, 1))}.text-\[\#5e9621\]{--tw-text-opacity:1;color:rgb(94 150 33 / var(--tw-text-opacity, 1))}.text-\[\#6d3249\]{--tw-text-opacity:1;color:rgb(109 50 73 / var(--tw-text-opacity, 1))}.text-\[\#8a6830\]{--tw-text-opacity:1;color:rgb(138 104 48 / var(--tw-text-opacity, 1))}.text-\[\#9d4466\]{--tw-text-opacity:1;color:rgb(157 68 102 / var(--tw-text-opacity, 1))}.text-\[\#b88a44\]{--tw-text-opacity:1;color:rgb(184 138 68 / var(--tw-text-opacity, 1))}.text-\[\#e4f0ec\]{--tw-text-opacity:1;color:rgb(228 240 236 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-white\/85{color:rgb(255 255 255 / 0.85)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-\[\#0b3a46\]:hover{--tw-bg-opacity:1;background-color:rgb(11 58 70 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#0b3a63\]:hover{--tw-bg-opacity:1;background-color:rgb(11 58 99 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#0f4c5c\]\/20:hover{background-color:rgb(15 76 92 / 0.2)}.hover\:bg-\[\#9c7335\]:hover{--tw-bg-opacity:1;background-color:rgb(156 115 53 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#b88a44\]\/25:hover{background-color:rgb(184 138 68 / 0.25)}.hover\:bg-\[\#d2e6df\]:hover{--tw-bg-opacity:1;background-color:rgb(210 230 223 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#d3e6f4\]:hover{--tw-bg-opacity:1;background-color:rgb(211 230 244 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#e4f0ec\]:hover{--tw-bg-opacity:1;background-color:rgb(228 240 236 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#e4f0ec\]\/50:hover{background-color:rgb(228 240 236 / 0.5)}.hover\:bg-\[\#e8f2f9\]:hover{--tw-bg-opacity:1;background-color:rgb(232 242 249 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#ebe1cf\]:hover{--tw-bg-opacity:1;background-color:rgb(235 225 207 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#f2dce5\]:hover{--tw-bg-opacity:1;background-color:rgb(242 220 229 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#f7f3eb\]:hover{--tw-bg-opacity:1;background-color:rgb(247 243 235 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#faedf2\]:hover{--tw-bg-opacity:1;background-color:rgb(250 237 242 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-\[\#0f4c5c\]:focus{--tw-border-opacity:1;border-color:rgb(15 76 92 / var(--tw-border-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-\[\#0f4c5c\]\/20:focus{--tw-ring-color:rgb(15 76 92 / 0.2)}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:h-11{height:2.75rem}.sm\:h-16{height:4rem}.sm\:h-20{height:5rem}.sm\:w-11{width:2.75rem}.sm\:w-16{width:4rem}.sm\:w-20{width:5rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:gap-2{gap:0.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+<body class="antialiased">
+
+    <!-- ==================== 1. الشريط العلوي الثابت (مضاد للقصّ والتمرير الأفقي) ==================== -->
+    <header class="site-header no-print">
+        <!-- اليمين: شعار متوسطة فاطمة بنت الخطاب المصغّر + العنوان -->
+        <div class="header-brand">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-[#8cc63f]/60 shadow-sm flex items-center justify-center p-1 shrink-0">
+                <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="شعار متوسطة فاطمة بنت الخطاب">
+                    <path d="M24 66 C34 26, 78 22, 96 54 C72 49, 50 58, 30 78 Z" fill="#8cc63f" opacity="0.95"></path>
+                    <path d="M18 78 Q52 108 98 62 Q102 58 95 58 Q68 82 28 74 Z" fill="#0e4a7b"></path>
+                    <circle cx="58" cy="40" r="9" fill="#0e4a7b"></circle>
+                    <path d="M40 16 L42 21 L47 21 L43 24 L44.5 29 L40 26 L35.5 29 L37 24 L33 21 L38 21 Z" fill="#8cc63f"></path>
+                    <path d="M58 10 L60 15 L65 15 L61 18 L62.5 23 L58 20 L53.5 23 L55 18 L51 15 L56 15 Z" fill="#8cc63f"></path>
+                    <path d="M76 16 L78 21 L83 21 L79 24 L80.5 29 L76 26 L71.5 29 L73 24 L69 21 L74 21 Z" fill="#8cc63f"></path>
+                </svg>
+            </div>
+            <div class="min-w-0">
+                <h1 class="text-sm sm:text-base font-extrabold text-[#0e4a7b] leading-tight truncate">دليل برنامج يسير التعليمي</h1>
+                <p class="text-[11px] text-slate-600 font-semibold truncate">متوسطة فاطمة بنت الخطاب</p>
+            </div>
+        </div>
+
+        <!-- اليسار: زر القائمة المنسدلة ظاهر بالكامل داخل حدود الشاشة -->
+        <div class="header-menu-wrapper" id="header-menu-wrapper">
+            <button type="button" id="menu-toggle-btn" onclick="toggleHeaderMenu()" aria-expanded="false" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0f4c5c] hover:bg-[#0b3a46] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap">
+                <span class="text-base leading-none">⋮</span>
+                <span>القائمة / التصدير</span>
+            </button>
+
+            <div id="header-dropdown-menu" class="header-dropdown bg-white rounded-2xl shadow-2xl border border-[#0f4c5c]/20 overflow-hidden hidden">
+                <div class="px-4 py-2 bg-[#f7f3eb] border-b border-slate-100 text-[11px] font-bold text-[#0e4a7b]">
+                    إجراءات المستندات والمنصة
+                </div>
+                <div class="p-1.5 space-y-1 text-xs sm:text-sm font-bold text-slate-700">
+                    <button type="button" onclick="closeHeaderMenu(); downloadFullPageHTML();" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[#faedf2] text-[#9d4466] transition flex items-center gap-2 cursor-pointer">
+                        <span>📥</span>
+                        <span>تحميل الصفحة كاملة (HTML)</span>
+                    </button>
+                    <button type="button" onclick="closeHeaderMenu(); downloadFilledReport();" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[#e4f0ec] text-[#0f4c5c] transition flex items-center gap-2 cursor-pointer">
+                        <span>📥</span>
+                        <span>تحميل مستند الجلسة (مُعبّأ آلياً)</span>
+                    </button>
+                    <button type="button" onclick="closeHeaderMenu(); smartPrint();" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[#e8f2f9] text-[#0e4a7b] transition flex items-center gap-2 cursor-pointer">
+                        <span>🖨️</span>
+                        <span>طباعة / حفظ PDF (A4)</span>
+                    </button>
+                    <button type="button" onclick="closeHeaderMenu(); openReportInBrowser();" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[#f7f3eb] text-[#8a6830] transition flex items-center gap-2 cursor-pointer">
+                        <span>🌐</span>
+                        <span>فتح التقرير في المتصفح</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- إشعار Toast أنيق (بديل alert) -->
+    <div id="toast-box" class="no-print fixed top-20 left-1/2 -translate-x-1/2 z-[10001] hidden bg-[#0f4c5c] text-white px-5 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-bold transition-all text-center max-w-[90vw]"></div>
+
+    <main class="w-full max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-7 pb-24">
+
+        <!-- ==================== 3. الواجهة الرئيسية التوعوية ==================== -->
+        <section class="no-print bg-white/90 backdrop-blur-sm border border-[#0f4c5c]/15 rounded-3xl p-5 sm:p-8 shadow-sm text-center">
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#e4f0ec] text-[#0f4c5c] text-xs sm:text-sm font-bold mb-3">
+                <span>المملكة العربية السعودية</span>
+                <span>•</span>
+                <span>وزارة التعليم</span>
+                <span>•</span>
+                <span>متوسطة فاطمة بنت الخطاب</span>
+            </div>
+
+            <!-- الآية الكريمة (تظهر في الواجهة الرئيسية فقط وتُخفى في مستند A4) -->
+            <div class="my-4 py-4 px-4 rounded-2xl bg-gradient-to-l from-[#f7f3eb] via-white to-[#e4f0ec] border border-[#b88a44]/35 shadow-inner">
+                <p class="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#0f4c5c] leading-relaxed">
+                    ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾
+                </p>
+                <p class="text-xs text-[#8a6830] mt-1 font-semibold">سورة البقرة — آية ٢٨٦</p>
+            </div>
+
+            <h2 class="text-xl sm:text-3xl font-extrabold text-[#0e4a7b] mt-2">
+                الدليل التفاعلي لبرنامج الدعم والمساندة (يسير)
+            </h2>
+
+            <!-- بطاقة الترحيب -->
+            <div class="mt-4 max-w-3xl mx-auto p-3.5 sm:p-4 rounded-2xl bg-[#faedf2]/85 border border-[#e5b8c9] text-[#6d3249] text-sm sm:text-base font-bold leading-relaxed shadow-sm">
+                🌸 نرحب بجميع استفساراتكم وتساؤلاتكم في غرفة الدعم والمساندة لبرنامج يسير التعليمي، ونسعد بكم دوماً
+            </div>
+
+            <!-- بطاقتان متجاورتان للرؤية والرسالة بدون شعار كبير في الوسط -->
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto text-right">
+                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#f2f9e8] to-white border border-[#8cc63f]/45 shadow-sm">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#8cc63f] text-white font-extrabold text-sm">ر</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#0e4a7b]">الرؤية</h3>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed">
+                        بيئة نموذجية ذات كوادر متميزة لبناء جيل مبدع يسعى للريادة
+                    </p>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#e8f2f9] to-white border border-[#0e4a7b]/25 shadow-sm">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#0e4a7b] text-white font-extrabold text-sm">ر</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#0e4a7b]">الرسالة</h3>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed">
+                        تخريج طالبة مبدعة قادرة على مواجهة تحديات العصر في ظل القيم الشرعية والوطنية والتطوير العلمي والتقني من خلال كوادر تعليمية متميزة وبيئة نموذجية جاذبة
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. بطاقة بيانات المطّلعة والتاريخ الهجري ==================== -->
+        <section class="no-print bg-white/95 border border-[#0f4c5c]/15 rounded-3xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-[#0f4c5c]">📝 بيانات المطّلعة والتاريخ الهجري</h3>
+                    <p class="text-xs sm:text-sm text-slate-600">تُحفظ بياناتكِ تلقائياً في المتصفح وتُعبّأ في الشهادة وتقرير النمو المهني فوراً.</p>
+                </div>
+                <span id="auto-day-badge" class="px-3.5 py-1.5 rounded-full bg-[#e4f0ec] text-[#0f4c5c] text-xs font-bold border border-[#0f4c5c]/15">اليوم: الأحد | 11 رجب 1448 هـ</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- حقل الاسم -->
+                <div>
+                    <label for="teacher-name" class="block text-xs sm:text-sm font-bold text-[#0f4c5c] mb-1.5">الاسم الثلاثي</label>
+                    <input type="text" id="teacher-name" placeholder="مثال: نورة بنت محمد العتيبي" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c5c] focus:ring-2 focus:ring-[#0f4c5c]/20 outline-none text-sm bg-white">
+                </div>
+
+                <!-- قائمة الصفة الوظيفية / التخصص -->
+                <div>
+                    <label for="teacher-spec" class="block text-xs sm:text-sm font-bold text-[#0f4c5c] mb-1.5">الصفة الوظيفية / التخصص</label>
+                    <select id="teacher-spec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c5c] focus:ring-2 focus:ring-[#0f4c5c]/20 outline-none text-sm bg-white">
+                        <option value="">— اختاري الصفة الوظيفية / التخصص —</option>
+                        <optgroup label="المعلمات">
+                            <option value="لغة عربية" data-is-teacher="true">لغة عربية</option>
+                            <option value="رياضيات" data-is-teacher="true">رياضيات</option>
+                            <option value="علوم" data-is-teacher="true">علوم</option>
+                            <option value="دراسات إسلامية" data-is-teacher="true">دراسات إسلامية</option>
+                            <option value="دراسات اجتماعية" data-is-teacher="true">دراسات اجتماعية</option>
+                            <option value="لغة إنجليزية" data-is-teacher="true">لغة إنجليزية</option>
+                            <option value="حاسب/تقنية" data-is-teacher="true">حاسب/تقنية</option>
+                            <option value="مهارات حياتية" data-is-teacher="true">مهارات حياتية</option>
+                            <option value="فنية" data-is-teacher="true">فنية</option>
+                            <option value="صعوبات تعلم / برنامج يسير" data-is-teacher="true">صعوبات تعلم / برنامج يسير</option>
+                        </optgroup>
+                        <optgroup label="الإداريات والهيئة التعليمية المساندة">
+                            <option value="إدارية" data-is-teacher="false">إدارية</option>
+                            <option value="مراقبة" data-is-teacher="false">مراقبة</option>
+                            <option value="مرشدة طلابية" data-is-teacher="false">مرشدة طلابية</option>
+                            <option value="أمينة مصادر تعلم" data-is-teacher="false">أمينة مصادر تعلم</option>
+                            <option value="مساعدة إدارية" data-is-teacher="false">مساعدة إدارية</option>
+                            <option value="أخرى..." data-is-teacher="false">أخرى...</option>
+                        </optgroup>
+                    </select>
+                    <input type="text" id="teacher-spec-other" placeholder="اكتبي الصفة الوظيفية هنا" class="hidden mt-2 w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#0f4c5c] outline-none text-sm bg-white">
+                </div>
+
+                <!-- 3 قوائم منسدلة منفصلة للتاريخ الهجري فقط -->
+                <div>
+                    <label class="block text-xs sm:text-sm font-bold text-[#0f4c5c] mb-1.5">التاريخ الهجري (أم القرى التلقائي)</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <select id="hijri-day" aria-label="اليوم الهجري" class="px-2 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c5c] outline-none text-xs sm:text-sm bg-white font-semibold"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select>
+                        <select id="hijri-month" aria-label="الشهر الهجري" class="px-2 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c5c] outline-none text-xs sm:text-sm bg-white font-semibold"><option value="محرم">محرم</option><option value="صفر">صفر</option><option value="ربيع الأول">ربيع الأول</option><option value="ربيع الآخر">ربيع الآخر</option><option value="جمادى الأولى">جمادى الأولى</option><option value="جمادى الآخرة">جمادى الآخرة</option><option value="رجب">رجب</option><option value="شعبان">شعبان</option><option value="رمضان">رمضان</option><option value="شوال">شوال</option><option value="ذو القعدة">ذو القعدة</option><option value="ذو الحجة">ذو الحجة</option></select>
+                        <select id="hijri-year" aria-label="السنة الهجرية" class="px-2 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c5c] outline-none text-xs sm:text-sm bg-white font-semibold"><option value="1446">1446 هـ</option><option value="1447">1447 هـ</option><option value="1448">1448 هـ</option><option value="1449">1449 هـ</option><option value="1450">1450 هـ</option><option value="1451">1451 هـ</option><option value="1452">1452 هـ</option></select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. المحطات التوعوية الست (مغلقة افتراضياً) ==================== -->
+        <section class="no-print space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg sm:text-2xl font-extrabold text-[#0f4c5c]">🧭 المحطات التوعوية الست لبرنامج يسير</h3>
+                <span class="text-xs font-semibold text-slate-500">انقري على أي محطة لعرض التفاصيل</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <details class="bg-white/95 border border-[#0f4c5c]/15 rounded-2xl shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-bold text-[#0f4c5c] hover:bg-[#e4f0ec]/50 transition">
+                        <span>١. التعريف ببرنامج يسير وأهدافه</span>
+                        <span class="chevron-icon text-[#b88a44] text-lg">▾</span>
+                    </summary>
+                    <div class="details-content p-4 text-sm text-slate-700 leading-relaxed border-t border-slate-100">
+                        برنامج تربوي داعم يُقدّم خدمات تعليمية متخصصة للطالبات اللاتي يواجهن صعوبات تعلم نمائية أو أكاديمية، بهدف تيسير وصولهن للمهارات الأساسية، رفع الدافعية نحو التعلم، وتعزيز ثقتهن بأنفسهن داخل بيئة مدرسية دامجة ومحفزة.
+                    </div>
+                </details>
+
+                <details class="bg-white/95 border border-[#0f4c5c]/15 rounded-2xl shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-bold text-[#0f4c5c] hover:bg-[#e4f0ec]/50 transition">
+                        <span>٢. الفئة المستهدفة وآلية القبول والتشخيص</span>
+                        <span class="chevron-icon text-[#b88a44] text-lg">▾</span>
+                    </summary>
+                    <div class="details-content p-4 text-sm text-slate-700 leading-relaxed border-t border-slate-100">
+                        تستهدف الطالبة التي تُظهر تبايناً واضحاً بين قدراتها العقلية وتحصيلها الأكاديمي (في القراءة أو الكتابة أو الرياضيات) رغم انتظامها وعدم وجود إعاقات حسية أو ذهنية، ويتم الاكتشاف بالملاحظة الصفية وأدوات التقييم والتشخيص المعتمدة.
+                    </div>
+                </details>
+
+                <details class="bg-white/95 border border-[#0f4c5c]/15 rounded-2xl shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-bold text-[#0f4c5c] hover:bg-[#e4f0ec]/50 transition">
+                        <span>٣. الخطة التربوية الفردية والمواءمة</span>
+                        <span class="chevron-icon text-[#b88a44] text-lg">▾</span>
+                    </summary>
+                    <div class="details-content p-4 text-sm text-slate-700 leading-relaxed border-t border-slate-100">
+                        إعداد خطة تربوية فردية مرنة ومبنية على نقاط القوة والاحتياج لكل طالبة، مع مواءمة الأهداف والوسائل التعليمية والتنسيق المستمر بين معلمة برنامج يسير ومعلمات المواد الدراسية.
+                    </div>
+                </details>
+
+                <details class="bg-white/95 border border-[#0f4c5c]/15 rounded-2xl shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-bold text-[#0f4c5c] hover:bg-[#e4f0ec]/50 transition">
+                        <span>٤. دور المعلمة والبيئة الصفية الداعمة</span>
+                        <span class="chevron-icon text-[#b88a44] text-lg">▾</span>
+                    </summary>
+                    <div class="details-content p-4 text-sm text-slate-700 leading-relaxed border-t border-slate-100">
+                        تبسيط التعليمات وتجزئة المهام، توظيف الوسائل البصرية والسمعية، تهيئة موقع جلوس الطالبة بعيداً عن المشتتات، وتعزيز المحاولات الإيجابية وعدم مقارنتها بزميلاتها.
+                    </div>
+                </details>
+
+                <details class="bg-white/95 border border-[#0f4c5c]/15 rounded-2xl shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-bold text-[#0f4c5c] hover:bg-[#e4f0ec]/50 transition">
+                        <span>٥. التقويم والاختبارات المكيّفة</span>
+                        <span class="chevron-icon text-[#b88a44] text-lg">▾</span>
+                    </summary>
+                    <div class="details-content p-4 text-sm text-slate-700 leading-relaxed border-t border-slate-100">
+                        إتاحة وقت إضافي عند الحاجة، صياغة أسئلة واضحة ومباشرة بخط كبير ومنظم، وتفعيل التقويم المستمر المتنوع (شفهي، عملي، ومشروعات مبسطة) لقياس الفهم الحقيقي للمهارة.
+                    </div>
+                </details>
+
+                <details class="bg-white/95 border border-[#0f4c5c]/15 rounded-2xl shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-bold text-[#0f4c5c] hover:bg-[#e4f0ec]/50 transition">
+                        <span>٦. الشراكة مع الأسرة والإدارة المدرسية</span>
+                        <span class="chevron-icon text-[#b88a44] text-lg">▾</span>
+                    </summary>
+                    <div class="details-content p-4 text-sm text-slate-700 leading-relaxed border-t border-slate-100">
+                        التواصل الإيجابي الدوري مع ولي الأمر، تزويده بإرشادات منزلية عملية، ودعم الإدارة المدرسية بتجهيز غرفة الدعم وتنسيق الجداول وتوثيق جلسات النمو المهني ضمن مجتمعات التعلم.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ==================== المسارات الأربعة والتوجيهات الإرشادية الـ (29) ==================== -->
+        <section class="no-print space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg sm:text-2xl font-extrabold text-[#0f4c5c]">📚 المسارات الأربعة والتوجيهات الإرشادية (٢٩ توجيهاً)</h3>
+                <span class="text-xs font-semibold text-slate-500">مغلقة افتراضياً</span>
+            </div>
+
+            <div class="space-y-3">
+                <!-- المسار الأول: المعلمة (1-8) -->
+                <details class="bg-white/95 border border-[#0f4c5c]/15 rounded-2xl shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-extrabold text-[#0f4c5c] bg-[#e4f0ec]/50 hover:bg-[#e4f0ec] transition">
+                        <span>المسار الأول: توجيهات للمعلمة (١ - ٨)</span>
+                        <span class="chevron-icon text-[#b88a44] text-lg">▾</span>
+                    </summary>
+                    <div class="details-content p-3 sm:p-4 space-y-2 text-sm text-slate-700">
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١. تجزئة المهارات والمهام</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">قسّمي المعلومة أو المهارة إلى خطوات صغيرة وواضحة تسهل على الطالبة استيعابها.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢. الربط بالخبرات السابقة</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">اربطي الدرس الجديد بخبرات الطالبة اليومية ومعلوماتها السابقة لتقوية الفهم.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٣. توظيف الوسائط المتعددة</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">استخدمي الوسائل البصرية والسمعية والحسية لترسيخ المفاهيم الأساسية.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٤. تهيئة موقع الجلوس</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">أجلسي الطالبة في الصفوف الأمامية قريباً من السبورة وبعيداً عن المشتتات.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٥. وضوح التعليمات اللفظية</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">أعطي تعليمات قصيرة واطلبي من الطالبة إعادة صياغتها للتأكد من فهمها.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٦. إتاحة الوقت الإضافي</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">خصصي وقتاً إضافياً مناسباً لإنجاز الأنشطة الصفية والتقويمية دون ضغط.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٧. التعزيز الفوري والإيجابي</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">وظّفي عبارات التشجيع والتعزيز الفوري لبناء ثقة الطالبة بنفسها.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٨. تجنّب المقارنة بالزميلات</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">تجنّبي مقارنة أداء الطالبة بزميلاتها وقارنيها بتقدمها الشخصي فقط.</div></details>
+                    </div>
+                </details>
+
+                <!-- المسار الثاني: الطالبة (9-15) -->
+                <details class="bg-white/95 border border-[#0f4c5c]/15 rounded-2xl shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-extrabold text-[#0f4c5c] bg-[#f7f3eb]/70 hover:bg-[#f7f3eb] transition">
+                        <span>المسار الثاني: توجيهات للطالبة (٩ - ١٥)</span>
+                        <span class="chevron-icon text-[#b88a44] text-lg">▾</span>
+                    </summary>
+                    <div class="details-content p-3 sm:p-4 space-y-2 text-sm text-slate-700">
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٩. طلب المساعدة بثقة</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">اطلبي المساعدة من معلمتك عند عدم وضوح أي خطوة دون تردد.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١٠. تنظيم الدفتر بالألوان</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">استخدمي الألوان والخطوط لتمييز الأفكار الرئيسة والمفاهيم المهمة.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١١. تقسيم وقت المذاكرة</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">قسّمي وقت المذاكرة إلى فترات قصيرة تتخللها استراحات مريحة.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١٢. البدء بالمهام السهلة</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">ابدئي بالمهام السهلة لتعزيز حماسك قبل الانتقال للمهام الأكثر تحدياً.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١٣. البطاقات والخرائط الذهنية</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">استخدمي البطاقات التعليمية أو الخرائط الذهنية البسيطة للحفظ والمراجعة.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١٤. مكافأة الذات</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">كافئي نفسك بعد كل إنجاز مهما كان بسيطاً للاستمرار بدافعية عالية.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١٥. تقدير أسلوب التعلم الخاص</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">تذكّري أن لكل طالبة أسلوب تعلم مميز وقدرات رائعة تتطور بالممارسة.</div></details>
+                    </div>
+                </details>
+
+                <!-- المسار الثالث: الأسرة (16-22) -->
+                <details class="bg-white/95 border border-[#0f4c5c]/15 rounded-2xl shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-extrabold text-[#0f4c5c] bg-[#e8f2f9]/60 hover:bg-[#e8f2f9] transition">
+                        <span>المسار الثالث: توجيهات للأسرة (١٦ - ٢٢)</span>
+                        <span class="chevron-icon text-[#b88a44] text-lg">▾</span>
+                    </summary>
+                    <div class="details-content p-3 sm:p-4 space-y-2 text-sm text-slate-700">
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١٦. توفير بيئة مذاكرة هادئة</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">وفّري مكاناً هادئاً ومنظماً للمذاكرة بعيداً عن الشاشات والضوضاء.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١٧. تنظيم النوم والغذاء</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">احرصي على تنظيم ساعات النوم والغذاء الصحي لرفع التركيز والانتباه.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١٨. مدح الجهد والمحاولة</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">امتدحي الجهد والمحاولة التي تبذلها ابنتك لا النتيجة النهائية فقط.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>١٩. متابعة الواجبات بصبر</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">تابعي الواجبات المنزلية بصبر وتشجيع دون توتر أو لوم.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢٠. التواصل مع غرفة الدعم</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">تواصلي بشكل مستمر مع معلمة برنامج الدعم والمساندة بالمدرسة.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢١. اكتشاف المواهب والهوايات</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">اكتشفي مواهب ابنتك وهواياتها لتنمية ثقتها وشخصيتها المتوازنة.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢٢. القراءة والأنشطة الحياتية</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">شاركيها قراءة قصص قصيرة أو أنشطة حياتية تنمي مهارات الفهم والحساب.</div></details>
+                    </div>
+                </details>
+
+                <!-- المسار الرابع: الإدارة المدرسية (23-29) -->
+                <details class="bg-white/95 border border-[#0f4c5c]/15 rounded-2xl shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 font-extrabold text-[#0f4c5c] bg-[#faedf2]/60 hover:bg-[#faedf2] transition">
+                        <span>المسار الرابع: توجيهات للإدارة المدرسية (٢٣ - ٢٩)</span>
+                        <span class="chevron-icon text-[#b88a44] text-lg">▾</span>
+                    </summary>
+                    <div class="details-content p-3 sm:p-4 space-y-2 text-sm text-slate-700">
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢٣. تجهيز غرفة الدعم والمساندة</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">دعم تجهيز غرفة الدعم والمساندة بالوسائل التعليمية المناسبة.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢٤. تنسيق الجداول الدراسية</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">تيسير تنسيق الجداول الدراسية بما يحقق مصلحة الطالبات المستفيدات.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢٥. تفعيل مجتمعات التعلم المهنية</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">تفعيل مجتمعات التعلم المهنية لنقل خبرات برنامج يسير لجميع المعلمات.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢٦. تعزيز الثقافة المدرسية الإيجابية</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">تعزيز الثقافة المدرسية الإيجابية الداعمة للاختلافات الفردية.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢٧. تحفيز المعلمات المتعاونات</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">تحفيز المعلمات المتعاونات في تطبيق استراتيجيات التيسير الصفي.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢٨. متابعة التوثيق ومؤشرات التحسن</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">متابعة توثيق الخطط والتقارير ومؤشرات التحسن بشكل دوري.</div></details>
+                        <details class="bg-slate-50 rounded-xl border border-slate-200"><summary class="p-2.5 font-bold flex justify-between"><span>٢٩. دعم الشراكات المجتمعية والأسرية</span><span class="chevron-icon">▾</span></summary><div class="details-content px-3 pb-2.5 text-xs sm:text-sm text-slate-600">دعم الشراكات المجتمعية والأسرية لتعزيز استدامة أثر البرنامج.</div></details>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ==================== 6. شريط حالة الصفة الوظيفية وأزرار الانتقال (أسفل المحتوى) ==================== -->
+        <section class="no-print pt-2">
+            <div id="role-access-badge" class="p-4 sm:p-5 rounded-3xl border text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-3 bg-white/95 border-[#0f4c5c]/20 text-slate-700 shadow-sm">
+                <span id="role-access-text">يرجى اختيار الصفة الوظيفية / التخصص من القائمة لتحديد المستندات المتاحة لكِ تلقائياً.</span>
+                <div class="flex flex-wrap gap-2">
+                    <a href="#certificate-section" class="px-4 py-2 rounded-full bg-[#b88a44]/15 text-[#8a6830] hover:bg-[#b88a44]/25 transition">الانتقال للشهادة</a>
+                    <a href="#plc-report-section" id="quick-link-report" class="px-4 py-2 rounded-full bg-[#0f4c5c]/10 text-[#0f4c5c] hover:bg-[#0f4c5c]/20 transition">الانتقال لتقرير النمو المهني</a>
+                    <button type="button" onclick="downloadFullPageHTML()" class="px-4 py-2 rounded-full bg-[#faedf2] text-[#9d4466] hover:bg-[#f2dce5] transition cursor-pointer">📥 تحميل الصفحة HTML</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. قسم شهادة حضور برنامج تعريفي عبر منصة تفاعلية (A4 أفقي للجميع) ==================== -->
+        <section id="certificate-section" class="pt-4">
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-[#0e4a7b]">🏅 شهادة حضور برنامج تعريفي عبر منصة تفاعلية</h3>
+                    <p class="text-xs text-slate-600 font-semibold">متاحة لجميع منسوبات المدرسة (المعلمات، الإداريات، المراقبات، والهيئة التعليمية المساندة).</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="printCertificate()" class="px-3.5 py-2 rounded-xl bg-[#0e4a7b] hover:bg-[#0b3a63] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                        🖨️ طباعة / حفظ الشهادة (PDF)
+                    </button>
+                    <button type="button" onclick="downloadFilledCertificate()" class="px-3.5 py-2 rounded-xl bg-[#b88a44] hover:bg-[#9c7335] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                        📥 تحميل الشهادة (.HTML)
+                    </button>
+                </div>
+            </div>
+
+            <div id="certificate-document" class="cert-sheet rounded-2xl p-5 sm:p-10 text-center space-y-5">
+                <div class="flex items-start justify-between gap-4 border-b border-[#b88a44]/40 pb-4">
+                    <div class="text-right text-[11px] sm:text-xs font-bold text-[#0e4a7b] leading-relaxed">
+                        <div>المملكة العربية السعودية</div>
+                        <div>وزارة التعليم</div>
+                        <div>متوسطة فاطمة بنت الخطاب</div>
+                    </div>
+                    <div class="flex-1 text-center pt-1">
+                        <span class="inline-block px-4 py-1 rounded-full bg-[#e4f0ec] text-[#0f4c5c] text-xs font-extrabold border border-[#0f4c5c]/20 mb-2">
+                            توثيق حضور إلكتروني معتمد
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0e4a7b]">
+                            شهادة حضور برنامج تعريفي
+                        </h2>
+                        <p class="text-xs sm:text-sm font-bold text-[#b88a44] mt-1">
+                            عبر منصة دليل برنامج يسير التعليمي التفاعلية
+                        </p>
+                    </div>
+                    <div class="shrink-0">
+                        <svg class="w-14 h-14 sm:w-20 sm:h-20" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="شعار متوسطة فاطمة بنت الخطاب">
+                            <path d="M24 66 C34 26, 78 22, 96 54 C72 49, 50 58, 30 78 Z" fill="#8cc63f" opacity="0.95"></path>
+                            <path d="M18 78 Q52 108 98 62 Q102 58 95 58 Q68 82 28 74 Z" fill="#0e4a7b"></path>
+                            <circle cx="58" cy="40" r="9" fill="#0e4a7b"></circle>
+                            <path d="M40 16 L42 21 L47 21 L43 24 L44.5 29 L40 26 L35.5 29 L37 24 L33 21 L38 21 Z" fill="#8cc63f"></path>
+                            <path d="M58 10 L60 15 L65 15 L61 18 L62.5 23 L58 20 L53.5 23 L55 18 L51 15 L56 15 Z" fill="#8cc63f"></path>
+                            <path d="M76 16 L78 21 L83 21 L79 24 L80.5 29 L76 26 L71.5 29 L73 24 L69 21 L74 21 Z" fill="#8cc63f"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="py-3 px-2 sm:px-8 space-y-3 leading-loose text-sm sm:text-lg text-slate-700 font-semibold">
+                    <p>تشهد إدارة <strong class="text-[#0e4a7b]">متوسطة فاطمة بنت الخطاب</strong> بأن الأستاذة:</p>
+                    <p id="cert-name" class="text-xl sm:text-3xl font-extrabold text-[#0f4c5c] border-b-2 border-dashed border-[#b88a44]/70 inline-block px-6 pb-1">— يرجى إدخال الاسم أعلى الصفحة —</p>
+                    <p>
+                        بصفتها / تخصصها:
+                        <strong id="cert-role" class="text-[#0e4a7b] px-2">عضو الهيئة التعليمية / الإدارية</strong>
+                    </p>
+                    <p class="max-w-3xl mx-auto">
+                        قد أتمّت حضور واطلاع <strong>البرنامج التعريفي لدليل برنامج يسير التعليمي</strong> عبر المنصة التفاعلية،
+                        وذلك يوم <strong id="cert-weekday" class="text-[#0f4c5c]">الأحد</strong>
+                        الموافق <strong id="cert-date" class="text-[#0f4c5c]">11 رجب 1448 هـ</strong>.
+                    </p>
+                    <p class="text-[#5e9621] font-bold text-sm sm:text-base">
+                        سائلين الله لها دوام التوفيق والسداد والعطاء المتميز.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 pt-4 border-t border-[#b88a44]/35 text-center text-xs sm:text-sm font-bold text-[#0f4c5c] protected-ip" contenteditable="false">
+                    <div>
+                        <div class="text-slate-500 text-[11px]">المنفّذة</div>
+                        <div class="mt-2 font-extrabold text-[#0e4a7b]" id="ip-cert-exec">أ. عذاء الحارثي</div>
+                        <div class="text-[10px] text-slate-500">معلمة برنامج الدعم والمساندة</div>
+                    </div>
+                    <div>
+                        <div class="text-slate-500 text-[11px]">الوكيلة المدرسية</div>
+                        <div class="mt-2 font-extrabold text-[#0e4a7b]" id="ip-cert-vp">أ. مريم القحطاني</div>
+                        <div class="text-[10px] text-slate-500">الشؤون التعليمية</div>
+                    </div>
+                    <div>
+                        <div class="text-slate-500 text-[11px]">مديرة المدرسة</div>
+                        <div class="mt-2 font-extrabold text-[#0e4a7b]" id="ip-cert-prin">أ. أمنة الرشيدي</div>
+                        <div class="text-[10px] text-slate-500">متوسطة فاطمة بنت الخطاب</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. قسم تقرير جلسات مجتمع النمو المهني (A4 عمودي للمعلمات فقط) ==================== -->
+        <section id="plc-report-section" class="pt-4">
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-[#0f4c5c]">📄 تقرير جلسة مجتمع التعلم المهني (A4 — للمعلمات)</h3>
+                    <p class="text-xs font-semibold text-slate-600">صفحة A4 واحدة • خالٍ من الآية الكريمة ومن الباركود • مع صورة للمنصة (شاهد إتمام الاطلاع)</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="report-action-buttons">
+                    <button type="button" onclick="printReport()" class="px-3 py-1.5 rounded-xl bg-[#0f4c5c] hover:bg-[#0b3a46] text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                        🖨️ طباعة / حفظ PDF
+                    </button>
+                    <button type="button" onclick="openReportInBrowser()" class="px-3 py-1.5 rounded-xl bg-[#0e4a7b] hover:bg-[#0b3a63] text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                        🌐 فتح في المتصفح
+                    </button>
+                    <button type="button" onclick="downloadFilledReport()" class="px-3 py-1.5 rounded-xl bg-[#b88a44] hover:bg-[#9c7335] text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                        📥 تحميل (.HTML)
+                    </button>
+                </div>
+            </div>
+
+            <!-- إشعار أنيق يظهر لغير المعلمات -->
+            <div id="non-teacher-notice" class="hidden no-print mb-4 bg-gradient-to-l from-[#f7f3eb] to-[#e8f2f9] border border-[#b88a44]/40 rounded-2xl p-6 text-center shadow-sm space-y-3">
+                <div class="text-3xl">ℹ️</div>
+                <h4 class="text-base sm:text-lg font-extrabold text-[#0e4a7b]">هذا التقرير مخصص للمعلمات فقط</h4>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    بصفتكِ من <strong>الإداريات أو المراقبات أو الهيئة التعليمية المساندة</strong>، فإن المستند المعتمد والمتاح لكِ تلقائياً هو <strong>«شهادة حضور البرنامج التعريفي عبر منصة تفاعلية»</strong> أعلاه.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    <a href="#certificate-section" class="px-4 py-2 rounded-xl bg-[#b88a44] hover:bg-[#9c7335] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                        🏅 الانتقال إلى شهادة الحضور
+                    </a>
+                    <button type="button" onclick="switchToTeacherMode()" class="px-4 py-2 rounded-xl bg-white border border-[#0f4c5c]/30 text-[#0f4c5c] hover:bg-[#e4f0ec]/50 text-xs sm:text-sm font-bold transition cursor-pointer">
+                        أنا معلمة — إظهار التقرير
+                    </button>
+                </div>
+            </div>
+
+            <div id="a4-document" class="a4-sheet rounded-2xl p-4 sm:p-6 space-y-3 text-slate-800">
+                <div class="border-b-2 border-[#0e4a7b] pb-2 flex items-center justify-between gap-3">
+                    <div class="text-[11px] font-bold text-[#0e4a7b] leading-relaxed">
+                        <div>المملكة العربية السعودية</div>
+                        <div>وزارة التعليم</div>
+                        <div>متوسطة فاطمة بنت الخطاب</div>
+                    </div>
+                    <div class="text-center flex-1 px-2">
+                        <h2 class="text-sm sm:text-lg font-extrabold text-[#0e4a7b]">تقرير جلسة مجتمع التعلم المهني</h2>
+                        <p class="text-[11px] font-bold text-[#b88a44]">برنامج الدعم والمساندة — يسير التعليمي</p>
+                    </div>
+                    <div class="shrink-0">
+                        <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="شعار متوسطة فاطمة بنت الخطاب">
+                            <path d="M24 66 C34 26, 78 22, 96 54 C72 49, 50 58, 30 78 Z" fill="#8cc63f" opacity="0.95"></path>
+                            <path d="M18 78 Q52 108 98 62 Q102 58 95 58 Q68 82 28 74 Z" fill="#0e4a7b"></path>
+                            <circle cx="58" cy="40" r="9" fill="#0e4a7b"></circle>
+                            <path d="M40 16 L42 21 L47 21 L43 24 L44.5 29 L40 26 L35.5 29 L37 24 L33 21 L38 21 Z" fill="#8cc63f"></path>
+                            <path d="M58 10 L60 15 L65 15 L61 18 L62.5 23 L58 20 L53.5 23 L55 18 L51 15 L56 15 Z" fill="#8cc63f"></path>
+                            <path d="M76 16 L78 21 L83 21 L79 24 L80.5 29 L76 26 L71.5 29 L73 24 L69 21 L74 21 Z" fill="#8cc63f"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- بيانات الجلسة -->
+                <table class="w-full border-collapse text-[11px] sm:text-xs">
+                    <tbody>
+                        <tr>
+                            <td class="border border-slate-300 bg-[#e4f0ec]/60 font-bold text-[#0f4c5c] p-1.5 w-[20%]">عنوان الجلسة</td>
+                            <td class="border border-slate-300 p-1.5" colspan="3">
+                                <input id="rep-title" type="text" value="جلسة النمو المهني التعريفية بدليل برنامج يسير" class="w-full font-bold text-slate-800 outline-none bg-transparent">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 bg-[#e4f0ec]/60 font-bold text-[#0f4c5c] p-1.5">المنفّذة</td>
+                            <td class="border border-slate-300 p-1.5 w-[34%] font-bold text-slate-800">أ. عذاء الحارثي — معلمة برنامج الدعم والمساندة</td>
+                            <td class="border border-slate-300 bg-[#e4f0ec]/60 font-bold text-[#0f4c5c] p-1.5 w-[18%]">اليوم / التاريخ</td>
+                            <td class="border border-slate-300 p-1.5 font-semibold" id="rep-datetime">الأحد — 11 رجب 1448 هـ</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 bg-[#e4f0ec]/60 font-bold text-[#0f4c5c] p-1.5">المكان</td>
+                            <td class="border border-slate-300 p-1.5">
+                                <input id="rep-place" type="text" value="منصة تفاعلية بمتوسطة فاطمة بنت الخطاب" class="w-full font-semibold outline-none bg-transparent">
+                            </td>
+                            <td class="border border-slate-300 bg-[#e4f0ec]/60 font-bold text-[#0f4c5c] p-1.5">الفئة المستهدفة</td>
+                            <td class="border border-slate-300 p-1.5">
+                                <input id="rep-target" type="text" value="معلمات متوسطة فاطمة بنت الخطاب" class="w-full font-semibold outline-none bg-transparent">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- المحاور والتوصيات -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] sm:text-xs">
+                    <div class="border border-slate-300 rounded-lg p-2">
+                        <div class="font-bold text-[#0f4c5c] mb-1">أهم محاور الجلسة:</div>
+                        <textarea id="rep-topics" rows="3" class="w-full outline-none bg-transparent leading-relaxed">• التعريف ببرنامج يسير وأهداف غرفة الدعم والمساندة.
+• استعراض المحطات التوعوية الست والمسارات الإرشادية (٢٩ توجيهاً).
+• تطبيق استراتيجيات التيسير الصفي والتقويم المكيّف.</textarea>
+                    </div>
+                    <div class="border border-slate-300 rounded-lg p-2">
+                        <div class="font-bold text-[#0f4c5c] mb-1">أبرز التوصيات وموعد الجلسة القادمة:</div>
+                        <textarea id="rep-recs" rows="2" class="w-full outline-none bg-transparent leading-relaxed">• تفعيل استراتيجيات التيسير داخل الحصص الدراسية.
+• التواصل المستمر مع غرفة الدعم والمساندة عند الحاجة.</textarea>
+                        <div class="mt-1 pt-1 border-t border-slate-200 flex items-center gap-1.5">
+                            <span class="font-bold text-[#0f4c5c] whitespace-nowrap">الجلسة القادمة:</span>
+                            <input id="rep-next" type="text" placeholder="مفتوح (يُحدد لاحقاً)" class="w-full outline-none bg-transparent text-slate-700 font-semibold">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول الحاضرات (1 إلى 4) -->
+                <div>
+                    <div class="text-[11px] sm:text-xs font-extrabold text-[#0f4c5c] mb-1">كشف حضور وتوقيع المعلمات:</div>
+                    <table class="w-full border-collapse text-[11px] text-center">
+                        <thead>
+                            <tr class="bg-[#0f4c5c] text-white">
+                                <th class="border border-slate-300 p-1 w-10">م</th>
+                                <th class="border border-slate-300 p-1">اسم المعلمة</th>
+                                <th class="border border-slate-300 p-1 w-36">التخصص</th>
+                                <th class="border border-slate-300 p-1 w-28">التوقيع</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-300 p-1.5 font-bold">1</td>
+                                <td class="border border-slate-300 p-1.5 text-right font-bold text-[#0f4c5c]" id="att-name-1">—</td>
+                                <td class="border border-slate-300 p-1.5 font-semibold" id="att-spec-1">—</td>
+                                <td class="border border-slate-300 p-1.5 text-emerald-700 font-semibold text-[10px]">مُوثّق إلكترونياً</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 p-1.5 font-bold">2</td>
+                                <td class="border border-slate-300 p-1.5"><input type="text" class="w-full outline-none bg-transparent text-right"></td>
+                                <td class="border border-slate-300 p-1.5"><input type="text" class="w-full outline-none bg-transparent text-center"></td>
+                                <td class="border border-slate-300 p-1.5"></td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 p-1.5 font-bold">3</td>
+                                <td class="border border-slate-300 p-1.5"><input type="text" class="w-full outline-none bg-transparent text-right"></td>
+                                <td class="border border-slate-300 p-1.5"><input type="text" class="w-full outline-none bg-transparent text-center"></td>
+                                <td class="border border-slate-300 p-1.5"></td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 p-1.5 font-bold">4</td>
+                                <td class="border border-slate-300 p-1.5"><input type="text" class="w-full outline-none bg-transparent text-right"></td>
+                                <td class="border border-slate-300 p-1.5"><input type="text" class="w-full outline-none bg-transparent text-center"></td>
+                                <td class="border border-slate-300 p-1.5"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- صورة للمنصة — شاهد إتمام الاطلاع (نظيفة 100% وخالية من أي تداخل) -->
+                <div class="border border-[#0f4c5c]/25 rounded-xl overflow-hidden bg-white shadow-sm" id="platform-witness-card">
+                    <div class="bg-[#0e4a7b] text-white px-3 py-1.5 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-bold">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-300 inline-block"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-300 inline-block"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 inline-block"></span>
+                            <span class="mr-2">صورة للمنصة — شاهد إتمام الاطلاع</span>
+                        </div>
+                        <span class="text-white/85 font-semibold hidden sm:inline">متوسطة فاطمة بنت الخطاب</span>
+                    </div>
+                    <div class="p-3 bg-gradient-to-l from-[#f7f3eb] via-white to-[#e4f0ec] flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-full bg-[#8cc63f] text-[#0e4a7b] flex items-center justify-center font-extrabold text-lg shrink-0 shadow-sm">
+                                ✓
+                            </div>
+                            <div class="text-right leading-relaxed min-w-0">
+                                <div class="text-xs sm:text-sm font-extrabold text-[#0e4a7b]">
+                                    دليل برنامج يسير التعليمي — متوسطة فاطمة بنت الخطاب
+                                </div>
+                                <div class="text-[11px] sm:text-xs font-bold text-[#0f4c5c]">
+                                    اسم المعلمة: <span id="wit-name">—</span>
+                                    <span class="mx-1.5 text-slate-300">|</span>
+                                    التخصص: <span id="wit-spec">—</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right sm:text-left text-[10px] sm:text-[11px] font-semibold text-slate-600 bg-white/90 border border-slate-200 rounded-lg px-2.5 py-1.5 shrink-0">
+                            <div>التاريخ الهجري: <strong id="wit-date" class="text-[#0f4c5c]">الأحد — 11 رجب 1448 هـ</strong></div>
+                            <div>وقت التوثيق: <strong id="wit-time" class="text-[#0f4c5c]">١٢:١٢ م</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- التوقيعات الرسمية الثلاثة (بدون أي باركود) -->
+                <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px] font-bold text-[#0f4c5c] protected-ip" contenteditable="false">
+                    <div class="border border-slate-300 rounded-lg p-2 bg-slate-50/70">
+                        <div class="text-slate-500 text-[10px]">المنفّذة</div>
+                        <div class="mt-1 font-extrabold text-[#0e4a7b]" id="ip-plc-exec">أ. عذاء الحارثي</div>
+                        <div class="text-[9px] text-slate-500">معلمة برنامج الدعم والمساندة</div>
+                    </div>
+                    <div class="border border-slate-300 rounded-lg p-2 bg-slate-50/70">
+                        <div class="text-slate-500 text-[10px]">الوكيلة المدرسية</div>
+                        <div class="mt-1 font-extrabold text-[#0e4a7b]" id="ip-plc-vp">أ. مريم القحطاني</div>
+                        <div class="text-[9px] text-slate-500">الشؤون التعليمية</div>
+                    </div>
+                    <div class="border border-slate-300 rounded-lg p-2 bg-slate-50/70">
+                        <div class="text-slate-500 text-[10px]">مديرة المدرسة</div>
+                        <div class="mt-1 font-extrabold text-[#0e4a7b]" id="ip-plc-prin">أ. أمنة الرشيدي</div>
+                        <div class="text-[9px] text-slate-500">متوسطة فاطمة بنت الخطاب</div>
+                    </div>
+                </div>
+
+                <div id="ip-report-footer" class="protected-ip text-center text-[9px] text-slate-500 border-t border-slate-200 pt-1.5 font-semibold" contenteditable="false">
+                    جميع الحقوق محفوظة © أ. عذاء الحارثي — متوسطة فاطمة بنت الخطاب
+                </div>
+            </div>
+        </section>
+
+        <!-- بطاقة ملاحظة فتح الصفحة في المتصفح الخارجي للحفظ والطباعة -->
+        <section class="no-print pt-2">
+            <div class="bg-gradient-to-l from-[#e8f2f9] via-white to-[#f7f3eb] border border-[#0e4a7b]/25 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-right">
+                <div class="flex items-start gap-3">
+                    <span class="text-2xl shrink-0 leading-none mt-0.5">💡</span>
+                    <p class="text-xs sm:text-sm font-bold text-[#0e4a7b] leading-relaxed">
+                        ملاحظة: في حال فتح الملف من داخل تطبيقات المحادثة على الجوال، قد تتقيد خيارات التنزيل أو الطباعة؛ يُنصح بفتحه في المتصفح الخارجي (<span class="text-[#0f4c5c]">Safari</span> أو <span class="text-[#0f4c5c]">Chrome</span>) لضمان عمل الحفظ والطباعة وتصدير PDF بكامل كفاءتها.
+                    </p>
+                </div>
+                <button type="button" onclick="openPageInBrowserForPrint()" class="shrink-0 w-full sm:w-auto px-5 py-3 rounded-2xl bg-[#0e4a7b] hover:bg-[#0b3a63] text-white text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+                    <span>🌐</span>
+                    <span>فتح في المتصفح للحفظ والطباعة</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 10. تذييل حقوق الملكية الفكرية المحمي ==================== -->
+    <footer class="no-print border-t border-[#0f4c5c]/15 bg-white/90 py-5 text-center protected-ip" contenteditable="false">
+        <p id="ip-main-footer" class="text-xs sm:text-sm font-extrabold text-[#0f4c5c]">
+            جميع الحقوق محفوظة © أ. عذاء الحارثي — متوسطة فاطمة بنت الخطاب
+        </p>
+        <p class="text-[11px] text-slate-500 mt-1">هذا العمل محمي بحقوق الملكية الفكرية ولا يُسمح بتعديل بيانات المالك أو التوقيعات الرسمية.</p>
+    </footer>
+
+    <!-- ==================== 2 & 9. زر ونافذة «مساعد يسير الذكي» (يسار الشاشة) ==================== -->
+    <div class="no-print fixed" style="left: 12px; bottom: 20px; z-index: 9998;">
+        <button id="ai-toggle-btn" type="button" onclick="toggleAiChat()" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#0f4c5c] hover:bg-[#0b3a46] text-white font-bold text-xs sm:text-sm shadow-xl border-2 border-[#f7f3eb] transition cursor-pointer whitespace-nowrap">
+            <span>🤖</span>
+            <span>مساعد يسير الذكي</span>
+        </button>
+
+        <div id="ai-chat-panel" class="hidden absolute bottom-14 left-0 w-[90vw] max-w-sm bg-white rounded-2xl shadow-2xl border border-[#0f4c5c]/20 overflow-hidden flex flex-col" style="height: 430px;">
+            <div class="bg-[#0f4c5c] text-white p-3 flex items-center justify-between">
+                <div>
+                    <div class="font-extrabold text-sm">🤖 مساعد يسير الذكي</div>
+                    <div class="text-[10px] text-[#e4f0ec]">مقيّد بنصوص الدليل الرسمي فقط</div>
+                </div>
+                <button type="button" onclick="toggleAiChat()" class="text-white/80 hover:text-white text-lg font-bold px-2 cursor-pointer">×</button>
+            </div>
+
+            <div id="ai-messages" class="flex-1 p-3 overflow-y-auto space-y-2.5 text-xs sm:text-sm bg-[#f8fbfa]">
+                <div class="bg-white border border-[#0f4c5c]/15 rounded-2xl p-3 text-slate-700 shadow-sm leading-relaxed">
+                    أهلاً بكِ في <strong>مساعد يسير الذكي</strong>! 🌸<br>
+                    «نرحب بجميع استفساراتكم وتساؤلاتكم في غرفة الدعم والمساندة لبرنامج يسير التعليمي، ونسعد بكم دوماً»<br>
+                    <span class="text-[11px] text-slate-500 block mt-1">أجيب فقط وفق الدليل الرسمي: المحطات الست، المسارات الأربعة (٢٩ توجيهاً)، والشهادة وتقرير النمو المهني.</span>
+                </div>
+            </div>
+
+            <div class="px-2.5 py-1.5 bg-white border-t border-slate-100 flex flex-wrap gap-1">
+                <button type="button" onclick="askQuick('ما هو برنامج يسير؟')" class="text-[10px] px-2 py-1 rounded-full bg-[#e4f0ec] text-[#0f4c5c] font-bold hover:bg-[#d2e6df] cursor-pointer">ما هو يسير؟</button>
+                <button type="button" onclick="askQuick('المحطات التوعوية الست')" class="text-[10px] px-2 py-1 rounded-full bg-[#e8f2f9] text-[#0e4a7b] font-bold hover:bg-[#d3e6f4] cursor-pointer">المحطات الست</button>
+                <button type="button" onclick="askQuick('توجيهات للمعلمة')" class="text-[10px] px-2 py-1 rounded-full bg-[#f7f3eb] text-[#8a6830] font-bold hover:bg-[#ebe1cf] cursor-pointer">توجيهات المعلمة</button>
+                <button type="button" onclick="askQuick('الفرق بين الشهادة والتقرير')" class="text-[10px] px-2 py-1 rounded-full bg-[#faedf2] text-[#9d4466] font-bold hover:bg-[#f2dce5] cursor-pointer">الشهادة والتقرير</button>
+            </div>
+
+            <form onsubmit="handleAiSubmit(event)" class="p-2.5 bg-white border-t border-slate-200 flex gap-2">
+                <input id="ai-input" type="text" placeholder="اكتبي سؤالك وفق الدليل الرسمي..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0f4c5c] outline-none text-xs sm:text-sm">
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#0f4c5c] text-white font-bold text-xs cursor-pointer hover:bg-[#0b3a46]">إرسال</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* ==================== ثوابت الأشهر الهجرية ==================== */
+        const HIJRI_MONTHS = [
+            "محرم", "صفر", "ربيع الأول", "ربيع الآخر",
+            "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان",
+            "رمضان", "شوال", "ذو القعدة", "ذو الحجة"
+        ];
+        const STORAGE_KEY = "yaseer_fatima_school_v5";
+
+        /* ==================== القوائم المنسدلة ==================== */
+        function toggleHeaderMenu() {
+            const menu = document.getElementById("header-dropdown-menu");
+            const btn = document.getElementById("menu-toggle-btn");
+            const isHidden = menu.classList.toggle("hidden");
+            btn.setAttribute("aria-expanded", String(!isHidden));
+        }
+
+        function closeHeaderMenu() {
+            document.getElementById("header-dropdown-menu").classList.add("hidden");
+            document.getElementById("menu-toggle-btn").setAttribute("aria-expanded", "false");
+        }
+
+        function toggleSideQuickMenu() {
+            document.getElementById("side-quick-menu").classList.toggle("hidden");
+        }
+
+        function closeSideQuickMenu() {
+            document.getElementById("side-quick-menu").classList.add("hidden");
+        }
+
+        document.addEventListener("click", (e) => {
+            const wrap = document.getElementById("header-menu-wrapper");
+            if (wrap && !wrap.contains(e.target)) closeHeaderMenu();
+            const sideWrap = document.getElementById("floating-side-tools");
+            if (sideWrap && !sideWrap.contains(e.target)) closeSideQuickMenu();
+        });
+
+        /* ==================== إشعار Toast أنيق ==================== */
+        function showToast(msg) {
+            const box = document.getElementById("toast-box");
+            box.textContent = msg;
+            box.classList.remove("hidden");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 3500);
+        }
+
+        /* ==================== الطباعة الذكية ==================== */
+        function smartPrint() {
+            if (getRoleInfo().isStaff) {
+                printCertificate();
+            } else {
+                printReport();
+            }
+        }
+
+        function printCertificate() {
+            document.body.classList.remove("print-report-only");
+            document.body.classList.add("print-cert-only");
+            window.print();
+            setTimeout(() => document.body.classList.remove("print-cert-only"), 400);
+        }
+
+        function printReport() {
+            document.body.classList.remove("print-cert-only");
+            document.body.classList.add("print-report-only");
+            window.print();
+            setTimeout(() => document.body.classList.remove("print-report-only"), 400);
+        }
+
+        /* ==================== تحديد الصفة الوظيفية ==================== */
+        function getRoleInfo() {
+            const select = document.getElementById("teacher-spec");
+            const opt = select.options[select.selectedIndex];
+            const val = select.value;
+            if (!val) return { selected: false, isTeacher: true, isStaff: false, label: "" };
+            const isTeacher = opt && opt.dataset.isTeacher === "true";
+            return { selected: true, isTeacher, isStaff: !isTeacher, label: val };
+        }
+
+        function switchToTeacherMode() {
+            document.getElementById("teacher-spec").value = "صعوبات تعلم / برنامج يسير";
+            syncData();
+            showToast("تم التبديل إلى فئة المعلمات — يمكنكِ اختيار تخصصكِ من القائمة.");
+            document.getElementById("plc-report-section").scrollIntoView({ behavior: "smooth" });
+        }
+
+        /* ==================== التاريخ الهجري التلقائي ==================== */
+        function initHijriSelects() {
+            const dayEl = document.getElementById("hijri-day");
+            const monthEl = document.getElementById("hijri-month");
+            const yearEl = document.getElementById("hijri-year");
+
+            dayEl.innerHTML = "";
+            for (let d = 1; d <= 30; d++) {
+                const opt = document.createElement("option");
+                opt.value = String(d);
+                opt.textContent = d;
+                dayEl.appendChild(opt);
+            }
+
+            monthEl.innerHTML = "";
+            HIJRI_MONTHS.forEach((m) => {
+                const opt = document.createElement("option");
+                opt.value = m;
+                opt.textContent = m;
+                monthEl.appendChild(opt);
+            });
+
+            yearEl.innerHTML = "";
+            for (let y = 1446; y <= 1452; y++) {
+                const opt = document.createElement("option");
+                opt.value = String(y);
+                opt.textContent = y + " هـ";
+                yearEl.appendChild(opt);
+            }
+        }
+
+        function getTodayHijriParts() {
+            const now = new Date();
+            const weekday = new Intl.DateTimeFormat('ar-SA', { weekday: 'long' }).format(now);
+            try {
+                const parts = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', {
+                    day: 'numeric',
+                    month: 'numeric',
+                    year: 'numeric'
+                }).formatToParts(now);
+
+                const day = parseInt(parts.find(p => p.type === 'day')?.value || "1", 10);
+                const monthIdx = parseInt(parts.find(p => p.type === 'month')?.value || "1", 10) - 1;
+                const year = parseInt(parts.find(p => p.type === 'year')?.value || "1448", 10);
+
+                return {
+                    weekday,
+                    day: Math.min(30, Math.max(1, day)),
+                    month: HIJRI_MONTHS[Math.min(11, Math.max(0, monthIdx))],
+                    year: (year >= 1446 && year <= 1452) ? year : 1448
+                };
+            } catch (e) {
+                return { weekday, day: 1, month: HIJRI_MONTHS[0], year: 1448 };
+            }
+        }
+
+        /* ==================== مزامنة البيانات مع الشهادة والتقرير وشاهد المنصة ==================== */
+        function syncData() {
+            const name = document.getElementById("teacher-name").value.trim();
+            const roleInfo = getRoleInfo();
+            const specSelect = roleInfo.label;
+            const specOtherInput = document.getElementById("teacher-spec-other");
+
+            if (specSelect === "أخرى...") {
+                specOtherInput.classList.remove("hidden");
+            } else {
+                specOtherInput.classList.add("hidden");
+            }
+
+            const spec = (specSelect === "أخرى...")
+                ? (specOtherInput.value.trim() || "عضو الهيئة الإدارية")
+                : specSelect;
+
+            const hDay = document.getElementById("hijri-day").value;
+            const hMonth = document.getElementById("hijri-month").value;
+            const hYear = document.getElementById("hijri-year").value;
+            const weekday = new Intl.DateTimeFormat('ar-SA', { weekday: 'long' }).format(new Date());
+            const dateText = `${hDay} ${hMonth} ${hYear} هـ`;
+            const timeNow = new Intl.DateTimeFormat('ar-SA', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+
+            document.getElementById("auto-day-badge").textContent = `اليوم: ${weekday} | ${dateText}`;
+            document.getElementById("rep-datetime").textContent = `${weekday} — ${dateText}`;
+
+            document.getElementById("cert-name").textContent = name || "— يرجى إدخال الاسم أعلى الصفحة —";
+            document.getElementById("cert-role").textContent = spec || "عضو الهيئة التعليمية / الإدارية";
+            document.getElementById("cert-weekday").textContent = weekday;
+            document.getElementById("cert-date").textContent = dateText;
+
+            document.getElementById("wit-name").textContent = name || "—";
+            document.getElementById("wit-spec").textContent = spec || "—";
+            document.getElementById("wit-date").textContent = `${weekday} — ${dateText}`;
+            document.getElementById("wit-time").textContent = timeNow;
+
+            const badge = document.getElementById("role-access-badge");
+            const badgeText = document.getElementById("role-access-text");
+            const nonTeacherNotice = document.getElementById("non-teacher-notice");
+            const a4Doc = document.getElementById("a4-document");
+            const reportBtns = document.getElementById("report-action-buttons");
+            const quickLinkReport = document.getElementById("quick-link-report");
+
+            if (roleInfo.isStaff) {
+                badge.className = "p-4 sm:p-5 rounded-3xl border text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-3 bg-amber-50 border-amber-300 text-amber-900 shadow-sm";
+                badgeText.textContent = "متاح لكِ: شهادة حضور البرنامج التعريفي عبر منصة تفاعلية";
+                nonTeacherNotice.classList.remove("hidden");
+                a4Doc.classList.add("hidden");
+                reportBtns.classList.add("hidden");
+                quickLinkReport.classList.add("hidden");
+                document.getElementById("att-name-1").textContent = "—";
+                document.getElementById("att-spec-1").textContent = "—";
+            } else {
+                if (roleInfo.selected) {
+                    badge.className = "p-4 sm:p-5 rounded-3xl border text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-3 bg-emerald-50 border-emerald-300 text-emerald-900 shadow-sm";
+                    badgeText.textContent = "متاح لكِ: شهادة الحضور + تقرير جلسات مجتمع النمو المهني";
+                } else {
+                    badge.className = "p-4 sm:p-5 rounded-3xl border text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-3 bg-white/95 border-[#0f4c5c]/20 text-slate-700 shadow-sm";
+                    badgeText.textContent = "يرجى اختيار الصفة الوظيفية / التخصص من القائمة لتحديد المستندات المتاحة لكِ تلقائياً.";
+                }
+                nonTeacherNotice.classList.add("hidden");
+                a4Doc.classList.remove("hidden");
+                reportBtns.classList.remove("hidden");
+                quickLinkReport.classList.remove("hidden");
+                document.getElementById("att-name-1").textContent = name || "—";
+                document.getElementById("att-spec-1").textContent = spec || "—";
+            }
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    name, specSelect, specOther: specOtherInput.value.trim(),
+                    hDay, hMonth, hYear
+                }));
+            } catch (e) {}
+        }
+
+        function loadSavedState() {
+            const today = getTodayHijriParts();
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) {}
+
+            document.getElementById("teacher-name").value = saved.name || "";
+            document.getElementById("teacher-spec").value = saved.specSelect || "";
+            document.getElementById("teacher-spec-other").value = saved.specOther || "";
+            document.getElementById("hijri-day").value = saved.hDay || String(today.day);
+            document.getElementById("hijri-month").value = saved.hMonth || today.month;
+            document.getElementById("hijri-year").value = saved.hYear || String(today.year);
+
+            syncData();
+        }
+
+        /* ==================== بناء وفتح وتحميل مستند التقرير A4 ==================== */
+        function buildStandaloneReportHTML() {
+            const repTitle = document.getElementById("rep-title").value;
+            const repPlace = document.getElementById("rep-place").value;
+            const repTarget = document.getElementById("rep-target").value;
+            const repTopics = document.getElementById("rep-topics").value;
+            const repRecs = document.getElementById("rep-recs").value;
+            const repNext = document.getElementById("rep-next").value;
+            const repDatetime = document.getElementById("rep-datetime").textContent;
+            const attName1 = document.getElementById("att-name-1").textContent;
+            const attSpec1 = document.getElementById("att-spec-1").textContent;
+            const witTime = document.getElementById("wit-time").textContent;
+
+            return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>${repTitle}</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 portrait; margin: 8mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Tajawal', sans-serif; background: #fff; color: #1f2937; margin: 0; padding: 12px; }
+  .sheet { border: 1.5px solid #0e4a7b; border-radius: 10px; padding: 14px; max-width: 210mm; margin: auto; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 12px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px; }
+  .lbl { background: #e4f0ec; color: #0f4c5c; font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; font-size: 12px; }
+  .box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; white-space: pre-line; }
+  .witness { border: 1px solid #0f4c5c; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+  .wit-head { background: #0e4a7b; color: #fff; padding: 5px 10px; font-size: 11px; font-weight: 700; display: flex; justify-content: space-between; }
+  .wit-body { padding: 10px; background: linear-gradient(to left, #f7f3eb, #fff, #e4f0ec); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; }
+  .sigs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-top: 10px; font-size: 12px; }
+  .sig-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; background: #f8fafc; }
+  .no-print { text-align: center; margin-bottom: 10px; }
+  @media print { .no-print { display: none; } }
+</style>
+</head>
+<body>
+  <div class="no-print"><button onclick="window.print()" style="padding:8px 18px;background:#0f4c5c;color:#fff;border:none;border-radius:8px;font-family:Tajawal;font-weight:700;cursor:pointer;">🖨️ طباعة / حفظ PDF</button></div>
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0e4a7b;padding-bottom:8px;margin-bottom:8px;">
+      <div style="font-size:11px;font-weight:700;color:#0e4a7b;">المملكة العربية السعودية<br>وزارة التعليم<br>متوسطة فاطمة بنت الخطاب</div>
+      <div style="text-align:center;">
+        <h2 style="margin:0;color:#0e4a7b;font-size:18px;">تقرير جلسة مجتمع التعلم المهني</h2>
+        <div style="color:#b88a44;font-weight:700;font-size:12px;">برنامج الدعم والمساندة — يسير التعليمي</div>
+      </div>
+      <svg width="56" height="56" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 66 C34 26, 78 22, 96 54 C72 49, 50 58, 30 78 Z" fill="#8cc63f"/>
+        <path d="M18 78 Q52 108 98 62 Q102 58 95 58 Q68 82 28 74 Z" fill="#0e4a7b"/>
+        <circle cx="58" cy="40" r="9" fill="#0e4a7b"/>
+      </svg>
+    </div>
+    <table>
+      <tr><td class="lbl" style="width:20%;">عنوان الجلسة</td><td colspan="3"><strong>${repTitle}</strong></td></tr>
+      <tr><td class="lbl">المنفّذة</td><td>أ. عذاء الحارثي — معلمة برنامج الدعم والمساندة</td><td class="lbl">اليوم / التاريخ</td><td>${repDatetime}</td></tr>
+      <tr><td class="lbl">المكان</td><td>${repPlace}</td><td class="lbl">الفئة المستهدفة</td><td>${repTarget}</td></tr>
+    </table>
+    <div class="grid2">
+      <div class="box"><strong style="color:#0f4c5c;">أهم محاور الجلسة:</strong>\n${repTopics}</div>
+      <div class="box"><strong style="color:#0f4c5c;">أبرز التوصيات:</strong>\n${repRecs}\n<strong style="color:#0f4c5c;">الجلسة القادمة:</strong> ${repNext || "مفتوح (يُحدد لاحقاً)"}</div>
+    </div>
+    <table>
+      <tr style="background:#0f4c5c;color:#fff;"><th>م</th><th>اسم المعلمة</th><th>التخصص</th><th>التوقيع</th></tr>
+      <tr style="text-align:center;"><td>1</td><td style="text-align:right;font-weight:700;color:#0f4c5c;">${attName1}</td><td>${attSpec1}</td><td style="color:#047857;font-size:11px;">مُوثّق إلكترونياً</td></tr>
+      <tr style="text-align:center;"><td>2</td><td></td><td></td><td></td></tr>
+      <tr style="text-align:center;"><td>3</td><td></td><td></td><td></td></tr>
+      <tr style="text-align:center;"><td>4</td><td></td><td></td><td></td></tr>
+    </table>
+    <div class="witness">
+      <div class="wit-head"><span>صورة للمنصة — شاهد إتمام الاطلاع</span><span>متوسطة فاطمة بنت الخطاب</span></div>
+      <div class="wit-body">
+        <div>
+          <strong style="color:#0e4a7b;">دليل برنامج يسير التعليمي — متوسطة فاطمة بنت الخطاب</strong><br>
+          <span>اسم المعلمة: ${attName1} | التخصص: ${attSpec1}</span>
+        </div>
+        <div style="text-align:left;font-size:11px;color:#475569;">
+          التاريخ الهجري: <strong>${repDatetime}</strong><br>
+          وقت التوثيق: <strong>${witTime}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="sigs">
+      <div class="sig-box">المنفّذة<br><strong style="color:#0e4a7b;">أ. عذاء الحارثي</strong><br><span style="font-size:10px;color:#64748b;">معلمة برنامج الدعم والمساندة</span></div>
+      <div class="sig-box">الوكيلة المدرسية<br><strong style="color:#0e4a7b;">أ. مريم القحطاني</strong><br><span style="font-size:10px;color:#64748b;">الشؤون التعليمية</span></div>
+      <div class="sig-box">مديرة المدرسة<br><strong style="color:#0e4a7b;">أ. أمنة الرشيدي</strong><br><span style="font-size:10px;color:#64748b;">متوسطة فاطمة بنت الخطاب</span></div>
+    </div>
+    <div style="text-align:center;font-size:10px;color:#64748b;border-top:1px solid #e2e8f0;margin-top:8px;padding-top:6px;">
+      جميع الحقوق محفوظة © أ. عذاء الحارثي — متوسطة فاطمة بنت الخطاب
+    </div>
+  </div>
+</body>
+</html>`;
+        }
+
+        function downloadFilledReport() {
+            syncData();
+            if (getRoleInfo().isStaff) {
+                showToast("تقرير جلسات مجتمع النمو المهني مخصص للمعلمات فقط.");
+                return;
+            }
+            const blob = new Blob([buildStandaloneReportHTML()], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "تقرير_جلسة_يسير_A4.html";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast("تم تحميل مستند الجلسة مُعبّأً آلياً بنجاح!");
+        }
+
+        function openReportInBrowser() {
+            syncData();
+            if (getRoleInfo().isStaff) {
+                showToast("تقرير جلسات مجتمع النمو المهني مخصص للمعلمات فقط.");
+                return;
+            }
+            const win = window.open("", "_blank");
+            if (!win) {
+                showToast("تعذّر فتح نافذة جديدة في هذه البيئة — استخدمي زر التحميل أو الطباعة.");
+                return;
+            }
+            win.document.open();
+            win.document.write(buildStandaloneReportHTML());
+            win.document.close();
+        }
+
+        function downloadFullPageHTML() {
+            const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast("تم تحميل الصفحة كاملة بصيغة HTML بنجاح!");
+        }
+
+        function openPageInBrowserForPrint() {
+            try {
+                const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+                const blobUrl = URL.createObjectURL(blob);
+                const win = window.open(blobUrl, "_blank");
+                if (!win) {
+                    showToast("تعذّر فتح نافذة جديدة — استخدمي زر القائمة ⋮ ثم تحميل الصفحة كاملة HTML.");
+                    return;
+                }
+                showToast("تم فتح الصفحة في تبويب مستقل جاهز للحفظ والطباعة!");
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+            } catch (e) {
+                showToast("تعذّر فتح التبويب — يرجى فتح الملف عبر Safari أو Chrome مباشرة.");
+            }
+        }
+
+        /* ==================== بناء وتحميل شهادة الحضور ==================== */
+        function downloadFilledCertificate() {
+            syncData();
+            const name = document.getElementById("cert-name").textContent;
+            const role = document.getElementById("cert-role").textContent;
+            const weekday = document.getElementById("cert-weekday").textContent;
+            const dateText = document.getElementById("cert-date").textContent;
+
+            const html = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>شهادة حضور برنامج تعريفي | متوسطة فاطمة بنت الخطاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Tajawal', sans-serif; background: #fff; color: #1f2937; margin: 0; padding: 14px; }
+  .cert { background: linear-gradient(135deg, #fdfbf7 0%, #f0f7fa 45%, #eaf5f1 80%, #fcf1f5 100%); border: 3px solid #0e4a7b; outline: 2px solid #b88a44; outline-offset: -8px; border-radius: 16px; padding: 28px 36px; max-width: 277mm; margin: auto; text-align: center; }
+  .sigs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; padding-top: 16px; border-top: 1px solid rgba(184,138,68,0.4); font-size: 13px; }
+  .no-print { text-align: center; margin-bottom: 12px; }
+  @media print { .no-print { display: none; } }
+</style>
+</head>
+<body>
+  <div class="no-print"><button onclick="window.print()" style="padding:9px 20px;background:#0e4a7b;color:#fff;border:none;border-radius:10px;font-family:Tajawal;font-weight:700;cursor:pointer;">🖨️ طباعة / حفظ الشهادة (PDF)</button></div>
+  <div class="cert">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid rgba(184,138,68,0.4);padding-bottom:12px;">
+      <div style="text-align:right;font-size:12px;font-weight:700;color:#0e4a7b;">المملكة العربية السعودية<br>وزارة التعليم<br>متوسطة فاطمة بنت الخطاب</div>
+      <div>
+        <div style="display:inline-block;padding:4px 14px;border-radius:999px;background:#e4f0ec;color:#0f4c5c;font-size:12px;font-weight:800;margin-bottom:6px;">توثيق حضور إلكتروني معتمد</div>
+        <h1 style="margin:0;color:#0e4a7b;font-size:30px;">شهادة حضور برنامج تعريفي</h1>
+        <div style="color:#b88a44;font-weight:700;font-size:13px;margin-top:4px;">عبر منصة دليل برنامج يسير التعليمي التفاعلية</div>
+      </div>
+      <svg width="64" height="64" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 66 C34 26, 78 22, 96 54 C72 49, 50 58, 30 78 Z" fill="#8cc63f"/>
+        <path d="M18 78 Q52 108 98 62 Q102 58 95 58 Q68 82 28 74 Z" fill="#0e4a7b"/>
+        <circle cx="58" cy="40" r="9" fill="#0e4a7b"/>
+      </svg>
+    </div>
+    <div style="margin:22px 0;line-height:2;font-size:17px;">
+      <div>تشهد إدارة <strong style="color:#0e4a7b;">متوسطة فاطمة بنت الخطاب</strong> بأن الأستاذة:</div>
+      <div style="font-size:26px;font-weight:800;color:#0f4c5c;border-bottom:2px dashed #b88a44;display:inline-block;padding:0 24px 4px;margin:8px 0;">${name}</div>
+      <div>بصفتها / تخصصها: <strong style="color:#0e4a7b;">${role}</strong></div>
+      <div>قد أتمّت حضور واطلاع <strong>البرنامج التعريفي لدليل برنامج يسير التعليمي</strong> عبر المنصة التفاعلية، وذلك يوم <strong>${weekday}</strong> الموافق <strong>${dateText}</strong>.</div>
+      <div style="color:#5e9621;font-weight:700;margin-top:8px;">سائلين الله لها دوام التوفيق والسداد والعطاء المتميز.</div>
+    </div>
+    <div class="sigs">
+      <div>المنفّذة<br><strong style="color:#0e4a7b;">أ. عذاء الحارثي</strong><br><span style="font-size:11px;color:#64748b;">معلمة برنامج الدعم والمساندة</span></div>
+      <div>الوكيلة المدرسية<br><strong style="color:#0e4a7b;">أ. مريم القحطاني</strong><br><span style="font-size:11px;color:#64748b;">الشؤون التعليمية</span></div>
+      <div>مديرة المدرسة<br><strong style="color:#0e4a7b;">أ. أمنة الرشيدي</strong><br><span style="font-size:11px;color:#64748b;">متوسطة فاطمة بنت الخطاب</span></div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+            const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "شهادة_حضور_يسير.html";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast("تم تحميل شهادة الحضور بنجاح!");
+        }
+
+        /* ==================== 9. مساعد يسير الذكي (مقيّد 100% بالدليل الرسمي فقط) ==================== */
+        const OFFICIAL_GUIDE_KB = [
+            {
+                keys: ["مفهوم", "ما هو يسير", "ما هو برنامج يسير", "تعريف", "معنى يسير", "المحطة الأولى", "المحطة 1", "صعوبات تعلم"],
+                title: "المحطة الأولى: التعريف ببرنامج يسير وأهدافه",
+                answer: "برنامج تربوي داعم يُقدّم خدمات تعليمية متخصصة للطالبات اللاتي يواجهن صعوبات تعلم نمائية أو أكاديمية، بهدف تيسير وصولهن للمهارات الأساسية، رفع الدافعية نحو التعلم، وتعزيز ثقتهن بأنفسهن داخل بيئة مدرسية دامجة ومحفزة."
+            },
+            {
+                keys: ["الفئة المستهدفة", "المستهدفة", "القبول", "تشخيص", "المحطة الثانية", "المحطة 2", "من تستهدف"],
+                title: "المحطة الثانية: الفئة المستهدفة وآلية القبول والتشخيص",
+                answer: "تستهدف الطالبة التي تُظهر تبايناً واضحاً بين قدراتها العقلية وتحصيلها الأكاديمي (في القراءة أو الكتابة أو الرياضيات) رغم انتظامها وعدم وجود إعاقات حسية أو ذهنية، ويتم الاكتشاف بالملاحظة الصفية وأدوات التقييم والتشخيص المعتمدة."
+            },
+            {
+                keys: ["خطة تربوية", "فردية", "مواءمة", "المحطة الثالثة", "المحطة 3"],
+                title: "المحطة الثالثة: الخطة التربوية الفردية والمواءمة",
+                answer: "إعداد خطة تربوية فردية مرنة ومبنية على نقاط القوة والاحتياج لكل طالبة، مع مواءمة الأهداف والوسائل التعليمية والتنسيق المستمر بين معلمة برنامج يسير ومعلمات المواد الدراسية."
+            },
+            {
+                keys: ["دور المعلمة", "داخل الفصل", "الفصل العادي", "المحطة الرابعة", "المحطة 4"],
+                title: "المحطة الرابعة: دور المعلمة والبيئة الصفية الداعمة",
+                answer: "تبسيط التعليمات وتجزئة المهام، توظيف الوسائل البصرية والسمعية، تهيئة موقع جلوس الطالبة بعيداً عن المشتتات، وتعزيز المحاولات الإيجابية وعدم مقارنتها بزميلاتها."
+            },
+            {
+                keys: ["تكييف", "مكيّفة", "تقويم", "التقويم", "اختبار", "أسئلة", "المحطة الخامسة", "المحطة 5"],
+                title: "المحطة الخامسة: التقويم والاختبارات المكيّفة",
+                answer: "إتاحة وقت إضافي عند الحاجة، صياغة أسئلة واضحة ومباشرة بخط كبير ومنظم، وتفعيل التقويم المستمر المتنوع (شفهي، عملي، ومشروعات مبسطة) لقياس الفهم الحقيقي للمهارة."
+            },
+            {
+                keys: ["شراكة أسرية", "الشراكة", "توثيق الأثر", "المحطة السادسة", "المحطة 6"],
+                title: "المحطة السادسة: الشراكة مع الأسرة والإدارة المدرسية",
+                answer: "التواصل الإيجابي الدوري مع ولي الأمر، تزويده بإرشادات منزلية عملية، ودعم الإدارة المدرسية بتجهيز غرفة الدعم وتنسيق الجداول وتوثيق جلسات النمو المهني ضمن مجتمعات التعلم."
+            },
+            {
+                keys: ["المحطات", "المحطات الست", "محطات"],
+                title: "المحطات التوعوية الست لبرنامج يسير التعليمي",
+                answer: "١. التعريف ببرنامج يسير وأهدافه.\n٢. الفئة المستهدفة وآلية القبول والتشخيص.\n٣. الخطة التربوية الفردية والمواءمة.\n٤. دور المعلمة والبيئة الصفية الداعمة.\n٥. التقويم والاختبارات المكيّفة.\n٦. الشراكة مع الأسرة والإدارة المدرسية."
+            },
+            {
+                keys: ["توجيهات للمعلمة", "توجيهات المعلمة", "المسار الأول", "المعلمة", "تجزئة المهام", "موقع الجلوس"],
+                title: "المسار الأول: توجيهات للمعلمة (١ - ٨)",
+                answer: "١. تجزئة المهارات والمهام.\n٢. الربط بالخبرات السابقة.\n٣. توظيف الوسائط المتعددة.\n٤. تهيئة موقع الجلوس.\n٥. وضوح التعليمات اللفظية.\n٦. إتاحة الوقت الإضافي.\n٧. التعزيز الفوري والإيجابي.\n٨. تجنّب المقارنة بالزميلات."
+            },
+            {
+                keys: ["توجيهات للطالبة", "توجيهات الطالبة", "المسار الثاني", "الطالبة", "مذاكرة", "خرائط ذهنية"],
+                title: "المسار الثاني: توجيهات للطالبة (٩ - ١٥)",
+                answer: "٩. طلب المساعدة بثقة.\n١٠. تنظيم الدفتر بالألوان.\n١١. تقسيم وقت المذاكرة.\n١٢. البدء بالمهام السهلة.\n١٣. البطاقات والخرائط الذهنية.\n١٤. مكافأة الذات.\n١٥. تقدير أسلوب التعلم الخاص."
+            },
+            {
+                keys: ["توجيهات للأسرة", "توجيهات الأسرة", "المسار الثالث", "الأسرة", "الاسرة", "ولي الأمر", "نوم", "غذاء"],
+                title: "المسار الثالث: توجيهات للأسرة (١٦ - ٢٢)",
+                answer: "١٦. توفير بيئة مذاكرة هادئة.\n١٧. تنظيم النوم والغذاء.\n١٨. مدح الجهد والمحاولة.\n١٩. متابعة الواجبات بصبر.\n٢٠. التواصل مع غرفة الدعم.\n٢١. اكتشاف المواهب والهوايات.\n٢٢. القراءة والأنشطة الحياتية."
+            },
+            {
+                keys: ["توجيهات للإدارة", "الإدارة المدرسية", "الادارة المدرسية", "المسار الرابع", "الجداول", "مجتمعات التعلم"],
+                title: "المسار الرابع: توجيهات للإدارة المدرسية (٢٣ - ٢٩)",
+                answer: "٢٣. تجهيز غرفة الدعم والمساندة.\n٢٤. تنسيق الجداول الدراسية.\n٢٥. تفعيل مجتمعات التعلم المهنية.\n٢٦. تعزيز الثقافة المدرسية الإيجابية.\n٢٧. تحفيز المعلمات المتعاونات.\n٢٨. متابعة التوثيق ومؤشرات التحسن.\n٢٩. دعم الشراكات المجتمعية والأسرية."
+            },
+            {
+                keys: ["شهادة", "الشهادة", "تقرير", "التقرير", "الفرق بين", "نمو مهني", "حضور", "مراقبة", "إدارية", "ادارية"],
+                title: "إجراءات الشهادة وتقرير النمو المهني",
+                answer: "• <strong>للجميع (المعلمات، الإداريات، المراقبات، والهيئة التعليمية المساندة):</strong> تصدر <strong>شهادة حضور برنامج تعريفي عبر منصة تفاعلية (A4 أفقي)</strong> تلقائياً.\n• <strong>للمعلمات تحديداً:</strong> يتفعّل أيضاً <strong>تقرير جلسة مجتمع التعلم المهني (A4 عمودي)</strong> مُعبّأً آلياً مع صورة للمنصة (شاهد إتمام الاطلاع) وجدول الحاضرات."
+            },
+            {
+                keys: ["رؤية", "الرؤية", "رسالة", "الرسالة", "فاطمة بنت الخطاب"],
+                title: "الرؤية والرسالة — متوسطة فاطمة بنت الخطاب",
+                answer: "• <strong>الرؤية:</strong> بيئة نموذجية ذات كوادر متميزة لبناء جيل مبدع يسعى للريادة.\n• <strong>الرسالة:</strong> تخريج طالبة مبدعة قادرة على مواجهة تحديات العصر في ظل القيم الشرعية والوطنية والتطوير العلمي والتقني من خلال كوادر تعليمية متميزة وبيئة نموذجية جاذبة."
+            }
+        ];
+
+        function toggleAiChat() {
+            document.getElementById("ai-chat-panel").classList.toggle("hidden");
+        }
+
+        function appendChatMsg(text, isUser) {
+            const box = document.getElementById("ai-messages");
+            const div = document.createElement("div");
+            div.className = isUser
+                ? "bg-[#0f4c5c] text-white rounded-2xl p-2.5 mr-6 text-right leading-relaxed shadow-sm"
+                : "bg-white border border-[#0f4c5c]/15 text-slate-700 rounded-2xl p-2.5 ml-6 text-right leading-relaxed shadow-sm";
+            div.innerHTML = text.replace(/\n/g, "<br>");
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function localFallbackAnswer(q) {
+            const s = q.trim().toLowerCase();
+            if (!s) return "";
+
+            let bestMatch = null;
+            let bestScore = 0;
+
+            for (const item of OFFICIAL_GUIDE_KB) {
+                let score = 0;
+                for (const key of item.keys) {
+                    if (s.includes(key.toLowerCase())) {
+                        score += key.length;
+                    }
+                }
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMatch = item;
+                }
+            }
+
+            if (bestMatch && bestScore > 0) {
+                return `<strong>📌 وفق الدليل الرسمي — ${bestMatch.title}:</strong>\n${bestMatch.answer}`;
+            }
+
+            return `عذراً، هذا المساعد مقيّد بالإجابة <strong>وفق الدليل الرسمي لبرنامج يسير التعليمي فقط</strong> (المحطات الست، المسارات الأربعة، التوجيهات الـ ٢٩، وإجراءات الشهادة والتقرير) ولا يخرج عنه.\n🌸 نرحب بجميع استفساراتكم وتساؤلاتكم في <strong>غرفة الدعم والمساندة لبرنامج يسير التعليمي بمتوسطة فاطمة بنت الخطاب</strong>، ونسعد بكم دوماً.`;
+        }
+
+        function askQuick(text) {
+            appendChatMsg(text, true);
+            setTimeout(() => appendChatMsg(localFallbackAnswer(text), false), 220);
+        }
+
+        function handleAiSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById("ai-input");
+            const q = input.value.trim();
+            if (!q) return;
+            input.value = "";
+            askQuick(q);
+        }
+
+        /* ==================== 10. حماية حقوق الملكية الفكرية (MutationObserver) ==================== */
+        function enforceIntellectualProperty() {
+            const protectedValues = {
+                "ip-plc-exec": "أ. عذاء الحارثي",
+                "ip-plc-vp": "أ. مريم القحطاني",
+                "ip-plc-prin": "أ. أمنة الرشيدي",
+                "ip-cert-exec": "أ. عذاء الحارثي",
+                "ip-cert-vp": "أ. مريم القحطاني",
+                "ip-cert-prin": "أ. أمنة الرشيدي",
+                "ip-report-footer": "جميع الحقوق محفوظة © أ. عذاء الحارثي — متوسطة فاطمة بنت الخطاب",
+                "ip-main-footer": "جميع الحقوق محفوظة © أ. عذاء الحارثي — متوسطة فاطمة بنت الخطاب"
+            };
+
+            const restore = () => {
+                Object.entries(protectedValues).forEach(([id, val]) => {
+                    const el = document.getElementById(id);
+                    if (el && el.textContent.trim() !== val.trim()) {
+                        el.textContent = val;
+                        showToast("⚠️ بيانات الملكية الفكرية والتوقيعات الرسمية محمية ولا يمكن تعديلها.");
+                    }
+                });
+            };
+
+            const observer = new MutationObserver(restore);
+            observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+        }
+
+        /* ==================== التشغيل عند تحميل الصفحة ==================== */
+        window.addEventListener("DOMContentLoaded", () => {
+            initHijriSelects();
+            loadSavedState();
+            enforceIntellectualProperty();
+
+            ["teacher-name", "teacher-spec", "teacher-spec-other", "hijri-day", "hijri-month", "hijri-year"]
+                .forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener("input", syncData);
+                        el.addEventListener("change", syncData);
+                    }
+                });
+        });
+    </script>
+
+</body></html>
